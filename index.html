@@ -78,6 +78,41 @@
                 linear-gradient(to bottom, rgba(16, 185, 129, 0.06) 1px, transparent 1px);
             background-size: 40px 40px;
         }
+
+        /* Custom Dual Range Slider Styling */
+        .price-slider-input {
+            pointer-events: none;
+            -webkit-appearance: none;
+            appearance: none;
+            background: transparent;
+        }
+        .price-slider-input::-webkit-slider-thumb {
+            pointer-events: auto;
+            -webkit-appearance: none;
+            appearance: none;
+            height: 18px;
+            width: 18px;
+            border-radius: 9999px;
+            background: #10b981;
+            border: 2px solid #070908;
+            box-shadow: 0 0 10px rgba(0, 255, 136, 0.55);
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+        .price-slider-input::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+            background: #34d399;
+        }
+        .price-slider-input::-moz-range-thumb {
+            pointer-events: auto;
+            height: 18px;
+            width: 18px;
+            border-radius: 9999px;
+            background: #10b981;
+            border: 2px solid #070908;
+            box-shadow: 0 0 10px rgba(0, 255, 136, 0.55);
+            cursor: pointer;
+        }
     </style>
 </head>
 <body class="bg-obsidian-950 text-zinc-100 font-sans antialiased selection:bg-emerald-500 selection:text-obsidian-950 overflow-x-hidden">
@@ -93,7 +128,6 @@
                 <!-- Logo Fumo Strike Store -->
                 <a href="#beranda" class="flex items-center gap-3 shrink-0 group">
                     <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center shadow-neon group-hover:scale-105 transition-transform">
-                        <!-- Custom Fumo SVG Icon -->
                         <svg class="w-6 h-6 text-obsidian-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M12 2L4 7v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V7l-8-5z"/>
                             <path d="M8.5 10.5L12 16l3.5-5.5"/>
@@ -120,7 +154,6 @@
 
                 <!-- Search Bar & Actions -->
                 <div class="flex items-center gap-2 sm:gap-3 flex-1 lg:flex-initial justify-end">
-                    <!-- Desktop Search Bar -->
                     <div class="relative hidden sm:block w-full max-w-[220px] md:max-w-[260px]">
                         <svg class="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z"/>
@@ -133,7 +166,6 @@
                         >
                     </div>
 
-                    <!-- Tombol Keranjang Belanja -->
                     <button 
                         id="cart-toggle-btn"
                         aria-label="Buka keranjang belanja"
@@ -147,7 +179,6 @@
                         </span>
                     </button>
 
-                    <!-- Mobile Menu Toggle -->
                     <button 
                         id="mobile-menu-btn"
                         aria-label="Menu navigasi"
@@ -163,7 +194,6 @@
 
         <!-- Mobile Dropdown Navigation -->
         <div id="mobile-menu" class="hidden lg:hidden border-t border-zinc-800/80 bg-obsidian-900/95 backdrop-blur-xl px-4 py-4 space-y-3">
-            <!-- Mobile Search -->
             <div class="relative sm:hidden">
                 <svg class="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z"/>
@@ -188,14 +218,11 @@
     <main>
         <!-- 2. HERO SECTION -->
         <section id="beranda" class="relative overflow-hidden grid-bg pt-12 pb-20 md:pt-20 md:pb-28">
-            <!-- Ambient Glow Effects -->
             <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[350px] bg-emerald-500/15 blur-[130px] rounded-full pointer-events-none"></div>
             <div class="absolute bottom-0 right-0 w-[350px] h-[350px] bg-emerald-400/10 blur-[120px] rounded-full pointer-events-none"></div>
 
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
                 <div class="grid lg:grid-cols-12 gap-12 items-center">
-                    
-                    <!-- Hero Copywriting -->
                     <div class="lg:col-span-7 text-center lg:text-left">
                         <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-semibold tracking-wide mb-6">
                             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse-slow"></span>
@@ -225,7 +252,6 @@
                             </a>
                         </div>
 
-                        <!-- Statistik Singkat -->
                         <div class="grid grid-cols-3 gap-4 sm:gap-8 mt-12 pt-8 border-t border-zinc-800/80 max-w-lg mx-auto lg:mx-0">
                             <div>
                                 <div class="text-2xl sm:text-3xl font-extrabold text-white">50K<span class="text-emerald-400">+</span></div>
@@ -242,20 +268,14 @@
                         </div>
                     </div>
 
-                    <!-- Hero Visual Card -->
                     <div class="lg:col-span-5 hidden md:block">
                         <div class="relative rounded-3xl p-[1px] bg-gradient-to-br from-emerald-500/50 via-zinc-800 to-emerald-500/20 shadow-neon">
                             <div class="bg-obsidian-900 rounded-[23px] p-8 overflow-hidden relative">
                                 <div class="absolute -top-12 -right-12 w-40 h-40 bg-emerald-500/20 blur-3xl rounded-full"></div>
-                                
                                 <div class="flex items-center justify-between mb-6">
-                                    <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
-                                        HOT RELEASE
-                                    </span>
+                                    <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">HOT RELEASE</span>
                                     <span class="text-xs text-zinc-400 font-medium">Fumo Series X</span>
                                 </div>
-
-                                <!-- Ilustrasi SVG Headset Gaming Futuristik -->
                                 <div class="w-full h-56 rounded-2xl bg-gradient-to-br from-obsidian-800 to-obsidian-950 border border-zinc-800 flex items-center justify-center mb-6 relative overflow-hidden">
                                     <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(16,185,129,0.18),transparent_65%)]"></div>
                                     <svg class="w-40 h-40 text-emerald-400 drop-shadow-[0_0_25px_rgba(0,255,136,0.35)]" viewBox="0 0 120 120" fill="none">
@@ -268,10 +288,8 @@
                                         <line x1="95" y1="68" x2="95" y2="82" stroke="#00ff88" stroke-width="2" stroke-linecap="round"/>
                                     </svg>
                                 </div>
-
                                 <h3 class="text-xl font-bold text-white mb-1">Fumo Strike Pro Headset 7.1</h3>
                                 <p class="text-sm text-zinc-400 mb-5">Audio spasial 3D ultra-rendah latensi dengan driver 50mm neodymium.</p>
-                                
                                 <div class="flex items-center justify-between pt-4 border-t border-zinc-800/80">
                                     <div>
                                         <span class="text-xs text-zinc-500 line-through block">Rp 1.899.000</span>
@@ -284,7 +302,6 @@
                             </div>
                         </div>
                     </div>
-
                 </div>
             </div>
         </section>
@@ -309,45 +326,179 @@
             </div>
         </section>
 
-        <!-- 3 & 4. FILTER KATEGORI & GRID PRODUK -->
+        <!-- 3 & 4. SIDEBAR FILTER PRODUK & GRID PRODUK -->
         <section id="produk" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-24">
-            <div id="kategori" class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+            <div id="kategori" class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
                 <div>
                     <span class="text-emerald-400 text-xs font-bold uppercase tracking-widest">Katalog Unggulan</span>
                     <h2 class="text-3xl font-extrabold text-white mt-1">Jelajahi Produk Terbaik</h2>
                 </div>
 
-                <!-- Filter Kategori Pills -->
-                <div id="category-filters" class="flex items-center gap-2 overflow-x-auto pb-2 md:pb-0">
-                    <button data-category="Semua" class="cat-btn active shrink-0 px-4 py-2 rounded-xl text-sm font-semibold bg-emerald-500 text-obsidian-950 shadow-neon transition-all">Semua</button>
-                    <button data-category="Gaming Gear" class="cat-btn shrink-0 px-4 py-2 rounded-xl text-sm font-semibold bg-obsidian-900 text-zinc-300 border border-zinc-800 hover:border-emerald-500/50 hover:text-white transition-all">Gaming Gear</button>
-                    <button data-category="Elektronik" class="cat-btn shrink-0 px-4 py-2 rounded-xl text-sm font-semibold bg-obsidian-900 text-zinc-300 border border-zinc-800 hover:border-emerald-500/50 hover:text-white transition-all">Elektronik</button>
-                    <button data-category="Aksesoris" class="cat-btn shrink-0 px-4 py-2 rounded-xl text-sm font-semibold bg-obsidian-900 text-zinc-300 border border-zinc-800 hover:border-emerald-500/50 hover:text-white transition-all">Aksesoris</button>
-                    <button data-category="Apparel" class="cat-btn shrink-0 px-4 py-2 rounded-xl text-sm font-semibold bg-obsidian-900 text-zinc-300 border border-zinc-800 hover:border-emerald-500/50 hover:text-white transition-all">Apparel</button>
-                </div>
-            </div>
-
-            <!-- Info hasil filter / pencarian -->
-            <div class="flex items-center justify-between mb-6 text-sm text-zinc-400">
-                <p id="product-count">Menampilkan 8 produk</p>
-                <button id="reset-filter-btn" class="hidden text-emerald-400 hover:underline font-medium">Reset Filter</button>
-            </div>
-
-            <!-- Product Grid Container -->
-            <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-                <!-- Kartu produk dirender secara dinamis via JavaScript -->
-            </div>
-
-            <!-- Empty State jika pencarian tidak ditemukan -->
-            <div id="empty-state" class="hidden text-center py-20 px-4 rounded-2xl bg-obsidian-900/50 border border-zinc-800/80 border-dashed">
-                <svg class="w-16 h-16 text-zinc-600 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                </svg>
-                <h3 class="text-lg font-bold text-white mb-1">Produk Tidak Ditemukan</h3>
-                <p class="text-sm text-zinc-400 mb-5">Coba gunakan kata kunci pencarian lain atau pilih kategori "Semua".</p>
-                <button onclick="resetFilters()" class="px-5 py-2.5 rounded-xl bg-emerald-500 text-obsidian-950 font-bold text-sm hover:bg-emerald-400 transition-colors">
-                    Tampilkan Semua Produk
+                <!-- Mobile Filter Toggle Button -->
+                <button id="mobile-filter-btn" class="lg:hidden inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-obsidian-900 border border-zinc-800 hover:border-emerald-500/50 text-sm font-semibold text-zinc-200 transition-all">
+                    <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/>
+                    </svg>
+                    <span>Filter Products</span>
                 </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- SIDEBAR FILTER (Desktop Sticky & Mobile Toggle) -->
+                <aside id="filter-sidebar" class="hidden lg:block lg:col-span-3 bg-obsidian-900 border border-zinc-800/80 rounded-2xl p-5 lg:sticky lg:top-24">
+                    <!-- Header -->
+                    <div class="mb-6">
+                        <h3 class="text-xs font-extrabold tracking-[0.16em] text-zinc-200 uppercase">Filter Products</h3>
+                        <div class="w-10 h-0.5 bg-emerald-500 mt-2 rounded-full"></div>
+                    </div>
+
+                    <!-- SORT BY -->
+                    <div class="mb-6">
+                        <label for="sort-select" class="block text-[11px] font-bold tracking-widest text-zinc-400 uppercase mb-2">Sort By</label>
+                        <div class="relative">
+                            <select id="sort-select" class="w-full appearance-none bg-obsidian-950 border border-zinc-800 focus:border-emerald-500 rounded-xl px-4 py-2.5 text-sm text-zinc-100 outline-none cursor-pointer transition-colors">
+                                <option value="default">Default</option>
+                                <option value="price-asc">Harga: Terendah - Tertinggi</option>
+                                <option value="price-desc">Harga: Tertinggi - Terendah</option>
+                                <option value="rating-desc">Rating Tertinggi</option>
+                                <option value="name-asc">Nama (A - Z)</option>
+                            </select>
+                            <svg class="w-4 h-4 text-zinc-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- CATEGORY Accordion -->
+                    <div class="border-t border-zinc-800/80 py-4">
+                        <button type="button" class="accordion-toggle w-full flex items-center justify-between text-xs font-bold tracking-widest text-zinc-200 uppercase" data-target="acc-category">
+                            <span>Category</span>
+                            <svg class="w-3.5 h-3.5 text-zinc-400 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor">
+                                <path d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"/>
+                            </svg>
+                        </button>
+                        <div id="acc-category" class="mt-4 space-y-2.5">
+                            <!-- Rendered dynamically by JS with counts -->
+                        </div>
+                    </div>
+
+                    <!-- SIZE Accordion -->
+                    <div class="border-t border-zinc-800/80 py-4">
+                        <button type="button" class="accordion-toggle w-full flex items-center justify-between text-xs font-bold tracking-widest text-zinc-200 uppercase" data-target="acc-size">
+                            <span>Size</span>
+                            <svg class="w-3.5 h-3.5 text-zinc-400 -rotate-90 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor">
+                                <path d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"/>
+                            </svg>
+                        </button>
+                        <div id="acc-size" class="hidden mt-4 flex flex-wrap gap-2">
+                            <button type="button" data-size="S" class="size-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-obsidian-950 border border-zinc-800 text-zinc-300 hover:border-emerald-500/60 transition-colors">S</button>
+                            <button type="button" data-size="M" class="size-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-obsidian-950 border border-zinc-800 text-zinc-300 hover:border-emerald-500/60 transition-colors">M</button>
+                            <button type="button" data-size="L" class="size-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-obsidian-950 border border-zinc-800 text-zinc-300 hover:border-emerald-500/60 transition-colors">L</button>
+                            <button type="button" data-size="XL" class="size-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-obsidian-950 border border-zinc-800 text-zinc-300 hover:border-emerald-500/60 transition-colors">XL</button>
+                            <button type="button" data-size="All Size" class="size-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-obsidian-950 border border-zinc-800 text-zinc-300 hover:border-emerald-500/60 transition-colors">All Size</button>
+                        </div>
+                    </div>
+
+                    <!-- PRICE Accordion -->
+                    <div class="border-t border-zinc-800/80 py-4">
+                        <button type="button" class="accordion-toggle w-full flex items-center justify-between text-xs font-bold tracking-widest text-zinc-200 uppercase" data-target="acc-price">
+                            <span>Price</span>
+                            <svg class="w-3.5 h-3.5 text-zinc-400 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor">
+                                <path d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"/>
+                            </svg>
+                        </button>
+                        <div id="acc-price" class="mt-4">
+                            <div class="flex items-center justify-between text-xs font-bold text-white mb-4">
+                                <span id="price-min-label">Rp 0</span>
+                                <span id="price-max-label">Rp 4.000.000</span>
+                            </div>
+                            <div class="relative h-5 flex items-center">
+                                <div class="w-full h-1.5 bg-zinc-800 rounded-full relative overflow-hidden">
+                                    <div id="price-track-active" class="absolute h-full bg-emerald-500 rounded-full" style="left: 0%; right: 0%;"></div>
+                                </div>
+                                <input type="range" id="price-min-range" min="0" max="4000000" step="50000" value="0" class="price-slider-input absolute inset-0 w-full">
+                                <input type="range" id="price-max-range" min="0" max="4000000" step="50000" value="4000000" class="price-slider-input absolute inset-0 w-full">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- AVAILABILITY Accordion -->
+                    <div class="border-t border-zinc-800/80 py-4">
+                        <button type="button" class="accordion-toggle w-full flex items-center justify-between text-xs font-bold tracking-widest text-zinc-200 uppercase" data-target="acc-availability">
+                            <span>Availability</span>
+                            <svg class="w-3.5 h-3.5 text-zinc-400 -rotate-90 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor">
+                                <path d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"/>
+                            </svg>
+                        </button>
+                        <div id="acc-availability" class="hidden mt-4 space-y-2.5">
+                            <label class="flex items-center justify-between cursor-pointer group">
+                                <span class="flex items-center gap-2.5">
+                                    <input type="checkbox" value="In Stock" class="avail-checkbox w-4 h-4 rounded border-zinc-700 bg-obsidian-950 text-emerald-500 focus:ring-emerald-500/30 accent-emerald-500 cursor-pointer">
+                                    <span class="text-xs font-semibold uppercase tracking-wide text-zinc-300 group-hover:text-white">Ready Stock</span>
+                                </span>
+                            </label>
+                            <label class="flex items-center justify-between cursor-pointer group">
+                                <span class="flex items-center gap-2.5">
+                                    <input type="checkbox" value="Pre-Order" class="avail-checkbox w-4 h-4 rounded border-zinc-700 bg-obsidian-950 text-emerald-500 focus:ring-emerald-500/30 accent-emerald-500 cursor-pointer">
+                                    <span class="text-xs font-semibold uppercase tracking-wide text-zinc-300 group-hover:text-white">Pre-Order</span>
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- DEALS Accordion -->
+                    <div class="border-t border-zinc-800/80 py-4">
+                        <button type="button" class="accordion-toggle w-full flex items-center justify-between text-xs font-bold tracking-widest text-zinc-200 uppercase" data-target="acc-deals">
+                            <span>Deals</span>
+                            <svg class="w-3.5 h-3.5 text-zinc-400 -rotate-90 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor">
+                                <path d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"/>
+                            </svg>
+                        </button>
+                        <div id="acc-deals" class="hidden mt-4 space-y-2.5">
+                            <label class="flex items-center justify-between cursor-pointer group">
+                                <span class="flex items-center gap-2.5">
+                                    <input type="checkbox" value="discount" class="deal-checkbox w-4 h-4 rounded border-zinc-700 bg-obsidian-950 text-emerald-500 focus:ring-emerald-500/30 accent-emerald-500 cursor-pointer">
+                                    <span class="text-xs font-semibold uppercase tracking-wide text-zinc-300 group-hover:text-white">Sedang Diskon</span>
+                                </span>
+                            </label>
+                            <label class="flex items-center justify-between cursor-pointer group">
+                                <span class="flex items-center gap-2.5">
+                                    <input type="checkbox" value="best" class="deal-checkbox w-4 h-4 rounded border-zinc-700 bg-obsidian-950 text-emerald-500 focus:ring-emerald-500/30 accent-emerald-500 cursor-pointer">
+                                    <span class="text-xs font-semibold uppercase tracking-wide text-zinc-300 group-hover:text-white">Terlaris</span>
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- RESET FILTERS BUTTON -->
+                    <button id="sidebar-reset-btn" type="button" onclick="resetFilters()" class="mt-4 w-full py-3 rounded-xl border border-zinc-600 hover:border-emerald-500 hover:bg-emerald-500/10 text-xs font-extrabold tracking-[0.14em] text-white uppercase transition-all">
+                        Reset Filters
+                    </button>
+                </aside>
+
+                <!-- PRODUCT GRID COLUMN -->
+                <div class="lg:col-span-9">
+                    <div class="flex items-center justify-between mb-6 text-sm text-zinc-400">
+                        <p id="product-count">Menampilkan 8 produk</p>
+                        <button id="reset-filter-btn" class="hidden text-emerald-400 hover:underline font-medium">Reset Filter</button>
+                    </div>
+
+                    <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+                        <!-- Kartu produk dirender secara dinamis via JavaScript -->
+                    </div>
+
+                    <!-- Empty State -->
+                    <div id="empty-state" class="hidden text-center py-20 px-4 rounded-2xl bg-obsidian-900/50 border border-zinc-800/80 border-dashed">
+                        <svg class="w-16 h-16 text-zinc-600 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        <h3 class="text-lg font-bold text-white mb-1">Produk Tidak Ditemukan</h3>
+                        <p class="text-sm text-zinc-400 mb-5">Coba ubah kata kunci pencarian atau reset filter produk.</p>
+                        <button onclick="resetFilters()" class="px-5 py-2.5 rounded-xl bg-emerald-500 text-obsidian-950 font-bold text-sm hover:bg-emerald-400 transition-colors">
+                            Tampilkan Semua Produk
+                        </button>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -395,7 +546,6 @@
     <footer class="bg-obsidian-950 border-t border-zinc-800/80 pt-16 pb-8">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
-                <!-- Brand Info -->
                 <div>
                     <div class="flex items-center gap-3 mb-4">
                         <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center">
@@ -409,7 +559,6 @@
                     <p class="text-sm text-zinc-400 leading-relaxed mb-5">
                         Destinasi utama perlengkapan gaming, elektronik, aksesoris, dan apparel streetwear bergaya futuristik di Indonesia.
                     </p>
-                    <!-- Social Media Icons -->
                     <div class="flex items-center gap-3">
                         <a href="#" aria-label="Instagram" class="w-9 h-9 rounded-lg bg-obsidian-900 border border-zinc-800 hover:border-emerald-500/60 flex items-center justify-center text-zinc-400 hover:text-emerald-400 transition-colors">
                             <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
@@ -422,8 +571,6 @@
                         </a>
                     </div>
                 </div>
-
-                <!-- Tautan Cepat -->
                 <div>
                     <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Navigasi</h4>
                     <ul class="space-y-2.5 text-sm text-zinc-400">
@@ -433,8 +580,6 @@
                         <li><a href="#promo" class="hover:text-emerald-400 transition-colors">Promo & Diskon</a></li>
                     </ul>
                 </div>
-
-                <!-- Informasi -->
                 <div>
                     <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Bantuan</h4>
                     <ul class="space-y-2.5 text-sm text-zinc-400">
@@ -444,25 +589,15 @@
                         <li><a href="#" class="hover:text-emerald-400 transition-colors">Klaim Garansi</a></li>
                     </ul>
                 </div>
-
-                <!-- Newsletter -->
                 <div>
                     <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Newsletter</h4>
                     <p class="text-sm text-zinc-400 mb-4">Daftar untuk mendapatkan info rilis produk eksklusif & voucher diskon.</p>
                     <form id="newsletter-form" class="flex flex-col sm:flex-row gap-2">
-                        <input 
-                            type="email" 
-                            required
-                            placeholder="email@kamu.com" 
-                            class="flex-1 bg-obsidian-900 border border-zinc-800 focus:border-emerald-500 rounded-xl px-4 py-2.5 text-sm text-white placeholder-zinc-500 outline-none"
-                        >
-                        <button type="submit" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian-950 font-bold text-sm transition-colors shrink-0">
-                            Daftar
-                        </button>
+                        <input type="email" required placeholder="email@kamu.com" class="flex-1 bg-obsidian-900 border border-zinc-800 focus:border-emerald-500 rounded-xl px-4 py-2.5 text-sm text-white placeholder-zinc-500 outline-none">
+                        <button type="submit" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian-950 font-bold text-sm transition-colors shrink-0">Daftar</button>
                     </form>
                 </div>
             </div>
-
             <div class="pt-8 border-t border-zinc-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
                 <p>&copy; 2026 Fumo Strike Store. Seluruh hak cipta dilindungi.</p>
                 <p>Dibuat dengan desain dark mode modern & aksen emerald.</p>
@@ -473,7 +608,6 @@
     <!-- 5. SIDEBAR / DRAWER KERANJANG BELANJA -->
     <div id="cart-backdrop" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-[60] hidden transition-opacity duration-300 opacity-0"></div>
     <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-obsidian-900 border-l border-zinc-800 z-[70] flex flex-col transform translate-x-full transition-transform duration-300 ease-out shadow-2xl">
-        <!-- Drawer Header -->
         <div class="p-5 border-b border-zinc-800 flex items-center justify-between">
             <div class="flex items-center gap-2.5">
                 <h2 class="text-lg font-bold text-white">Keranjang Belanja</h2>
@@ -485,13 +619,7 @@
                 </svg>
             </button>
         </div>
-
-        <!-- Cart Items List -->
-        <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-4">
-            <!-- Dirender via JS -->
-        </div>
-
-        <!-- Drawer Footer -->
+        <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-4"></div>
         <div class="p-5 border-t border-zinc-800 bg-obsidian-950/60 space-y-4">
             <div class="space-y-2 text-sm">
                 <div class="flex justify-between text-zinc-400">
@@ -507,11 +635,7 @@
                     <span id="cart-total" class="text-emerald-400 text-lg">Rp 0</span>
                 </div>
             </div>
-            <button 
-                id="checkout-btn"
-                disabled
-                class="w-full py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 disabled:bg-zinc-800 disabled:text-zinc-500 disabled:cursor-not-allowed text-obsidian-950 font-extrabold text-sm shadow-neon disabled:shadow-none transition-all"
-            >
+            <button id="checkout-btn" disabled class="w-full py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 disabled:bg-zinc-800 disabled:text-zinc-500 disabled:cursor-not-allowed text-obsidian-950 font-extrabold text-sm shadow-neon disabled:shadow-none transition-all">
                 Checkout Sekarang
             </button>
         </div>
@@ -551,6 +675,8 @@
 
     <!-- JAVASCRIPT LOGIC -->
     <script>
+        const MAX_PRICE_LIMIT = 4000000;
+
         // Data Produk Mock Fumo Strike Store
         const products = [
             {
@@ -563,6 +689,8 @@
                 reviews: 412,
                 badge: "Diskon 32%",
                 badgeType: "discount",
+                availability: "In Stock",
+                sizes: ["All Size"],
                 gradient: "from-emerald-950 via-obsidian-800 to-obsidian-900",
                 svg: `<svg class="w-24 h-24 text-emerald-400" viewBox="0 0 120 120" fill="none"><path d="M24 66C24 44 40 28 60 28C80 28 96 44 96 66" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><rect x="16" y="58" width="18" height="34" rx="9" fill="#0d1110" stroke="currentColor" stroke-width="4"/><rect x="86" y="58" width="18" height="34" rx="9" fill="#0d1110" stroke="currentColor" stroke-width="4"/><path d="M34 86C34 94 46 98 60 98" stroke="#34d399" stroke-width="3" stroke-linecap="round"/><circle cx="62" cy="98" r="4" fill="#00ff88"/></svg>`
             },
@@ -576,6 +704,8 @@
                 reviews: 289,
                 badge: "Terlaris",
                 badgeType: "best",
+                availability: "In Stock",
+                sizes: ["All Size"],
                 gradient: "from-teal-950 via-obsidian-800 to-obsidian-900",
                 svg: `<svg class="w-28 h-24 text-emerald-400" viewBox="0 0 120 90" fill="none"><rect x="10" y="20" width="100" height="50" rx="8" fill="#0d1110" stroke="currentColor" stroke-width="3.5"/><rect x="20" y="30" width="10" height="8" rx="2" fill="currentColor"/><rect x="34" y="30" width="10" height="8" rx="2" fill="currentColor" opacity="0.7"/><rect x="48" y="30" width="10" height="8" rx="2" fill="currentColor" opacity="0.7"/><rect x="62" y="30" width="10" height="8" rx="2" fill="currentColor" opacity="0.7"/><rect x="76" y="30" width="10" height="8" rx="2" fill="currentColor" opacity="0.7"/><rect x="90" y="30" width="10" height="8" rx="2" fill="#00ff88"/><rect x="20" y="42" width="16" height="8" rx="2" fill="currentColor" opacity="0.5"/><rect x="40" y="42" width="42" height="8" rx="2" fill="currentColor"/><rect x="86" y="42" width="14" height="8" rx="2" fill="currentColor" opacity="0.5"/><rect x="32" y="54" width="56" height="8" rx="2" fill="#34d399" opacity="0.8"/></svg>`
             },
@@ -589,6 +719,8 @@
                 reviews: 198,
                 badge: "Terlaris",
                 badgeType: "best",
+                availability: "In Stock",
+                sizes: ["All Size"],
                 gradient: "from-obsidian-800 via-emerald-950/60 to-obsidian-900",
                 svg: `<svg class="w-20 h-24 text-emerald-400" viewBox="0 0 80 120" fill="none"><rect x="16" y="14" width="48" height="92" rx="24" fill="#0d1110" stroke="currentColor" stroke-width="4"/><line x1="40" y1="14" x2="40" y2="52" stroke="currentColor" stroke-width="3"/><rect x="36" y="28" width="8" height="16" rx="4" fill="#00ff88"/><path d="M26 78C26 86 32 92 40 92C48 92 54 86 54 78" stroke="#34d399" stroke-width="2.5" stroke-linecap="round"/></svg>`
             },
@@ -602,6 +734,8 @@
                 reviews: 154,
                 badge: "Diskon 17%",
                 badgeType: "discount",
+                availability: "Pre-Order",
+                sizes: ["All Size"],
                 gradient: "from-zinc-900 via-emerald-950/50 to-obsidian-950",
                 svg: `<svg class="w-28 h-24 text-emerald-400" viewBox="0 0 120 96" fill="none"><path d="M12 18C38 12 82 12 108 18V66C82 60 38 60 12 66V18Z" fill="#0d1110" stroke="currentColor" stroke-width="3.5"/><path d="M52 64V80H68V64" stroke="currentColor" stroke-width="3"/><line x1="38" y1="80" x2="82" y2="80" stroke="#00ff88" stroke-width="4" stroke-linecap="round"/><path d="M24 38L44 30L64 46L92 26" stroke="#34d399" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`
             },
@@ -615,6 +749,8 @@
                 reviews: 320,
                 badge: "Diskon 24%",
                 badgeType: "discount",
+                availability: "In Stock",
+                sizes: ["All Size"],
                 gradient: "from-emerald-950/80 via-obsidian-900 to-obsidian-800",
                 svg: `<svg class="w-24 h-24 text-emerald-400" viewBox="0 0 100 100" fill="none"><rect x="20" y="34" width="60" height="48" rx="18" fill="#0d1110" stroke="currentColor" stroke-width="3.5"/><path d="M20 52H80" stroke="currentColor" stroke-width="2.5"/><circle cx="50" cy="64" r="3" fill="#00ff88"/><circle cx="38" cy="24" r="8" fill="#0d1110" stroke="#34d399" stroke-width="3"/><circle cx="62" cy="24" r="8" fill="#0d1110" stroke="#34d399" stroke-width="3"/></svg>`
             },
@@ -628,6 +764,8 @@
                 reviews: 512,
                 badge: "Terlaris",
                 badgeType: "best",
+                availability: "In Stock",
+                sizes: ["All Size"],
                 gradient: "from-obsidian-800 via-zinc-900 to-emerald-950/70",
                 svg: `<svg class="w-28 h-24 text-emerald-400" viewBox="0 0 120 80" fill="none"><rect x="10" y="16" width="100" height="48" rx="8" fill="#0d1110" stroke="currentColor" stroke-width="3.5"/><path d="M24 52L46 28L66 48L94 24" stroke="#00ff88" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="18" y="24" width="84" height="32" rx="4" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" opacity="0.5"/></svg>`
             },
@@ -641,6 +779,8 @@
                 reviews: 127,
                 badge: "Diskon 22%",
                 badgeType: "discount",
+                availability: "In Stock",
+                sizes: ["All Size"],
                 gradient: "from-zinc-900 via-obsidian-800 to-emerald-950/60",
                 svg: `<svg class="w-28 h-24 text-emerald-400" viewBox="0 0 120 80" fill="none"><rect x="24" y="26" width="76" height="28" rx="6" fill="#0d1110" stroke="currentColor" stroke-width="3.5"/><path d="M24 40H10" stroke="#34d399" stroke-width="4" stroke-linecap="round"/><rect x="36" y="35" width="10" height="10" rx="2" fill="currentColor"/><rect x="52" y="35" width="10" height="10" rx="2" fill="currentColor"/><rect x="68" y="35" width="10" height="10" rx="2" fill="#00ff88"/><circle cx="88" cy="40" r="3" fill="#00ff88"/></svg>`
             },
@@ -654,17 +794,24 @@
                 reviews: 243,
                 badge: "Terlaris",
                 badgeType: "best",
+                availability: "In Stock",
+                sizes: ["S", "M", "L", "XL"],
                 gradient: "from-emerald-950/60 via-obsidian-900 to-zinc-900",
                 svg: `<svg class="w-24 h-24 text-emerald-400" viewBox="0 0 100 100" fill="none"><path d="M32 24C32 16 40 12 50 12C60 12 68 16 68 24L84 36L76 52L68 46V84H32V46L24 52L16 36L32 24Z" fill="#0d1110" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><path d="M44 48L50 58L56 48" stroke="#00ff88" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`
             }
         ];
 
-        // State Aplikasi
-        let selectedCategory = "Semua";
+        // State Aplikasi & Filter
+        let selectedCategories = [];
+        let selectedSizes = [];
+        let selectedAvailability = [];
+        let selectedDeals = [];
+        let sortBy = "default";
+        let minPrice = 0;
+        let maxPrice = MAX_PRICE_LIMIT;
         let searchQuery = "";
         let cart = [];
 
-        // Format Rupiah
         const formatRupiah = (amount) => {
             return new Intl.NumberFormat('id-ID', {
                 style: 'currency',
@@ -673,17 +820,63 @@
             }).format(amount);
         };
 
-        // Render Star Rating
-        const renderStars = (rating) => {
-            return `
-                <div class="flex items-center gap-1">
-                    <svg class="w-4 h-4 text-emerald-400 fill-current" viewBox="0 0 20 20">
-                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
-                    </svg>
-                    <span class="text-xs font-bold text-zinc-200">${rating}</span>
-                </div>
-            `;
-        };
+        const renderStars = (rating) => `
+            <div class="flex items-center gap-1">
+                <svg class="w-4 h-4 text-emerald-400 fill-current" viewBox="0 0 20 20">
+                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                </svg>
+                <span class="text-xs font-bold text-zinc-200">${rating}</span>
+            </div>
+        `;
+
+        // Render Category Checkboxes dengan Count Pill
+        function renderCategoryCheckboxes() {
+            const container = document.getElementById('acc-category');
+            const categoryCounts = products.reduce((acc, p) => {
+                acc[p.category] = (acc[p.category] || 0) + 1;
+                return acc;
+            }, {});
+
+            container.innerHTML = Object.keys(categoryCounts).map(cat => `
+                <label class="flex items-center justify-between cursor-pointer group">
+                    <span class="flex items-center gap-2.5">
+                        <input 
+                            type="checkbox" 
+                            value="${cat}" 
+                            class="cat-checkbox w-4 h-4 rounded border-zinc-700 bg-obsidian-950 text-emerald-500 focus:ring-emerald-500/30 accent-emerald-500 cursor-pointer"
+                            ${selectedCategories.includes(cat) ? 'checked' : ''}
+                        >
+                        <span class="text-xs font-semibold uppercase tracking-wide text-zinc-300 group-hover:text-white transition-colors">${cat}</span>
+                    </span>
+                    <span class="px-2 py-0.5 rounded-full bg-obsidian-950 border border-zinc-800 text-[11px] font-bold text-zinc-400">
+                        ${categoryCounts[cat]}
+                    </span>
+                </label>
+            `).join('');
+
+            document.querySelectorAll('.cat-checkbox').forEach(cb => {
+                cb.addEventListener('change', () => {
+                    if (cb.checked) {
+                        selectedCategories.push(cb.value);
+                    } else {
+                        selectedCategories = selectedCategories.filter(c => c !== cb.value);
+                    }
+                    renderProducts();
+                });
+            });
+        }
+
+        // Check if any filter is active
+        function hasActiveFilters() {
+            return selectedCategories.length > 0 ||
+                   selectedSizes.length > 0 ||
+                   selectedAvailability.length > 0 ||
+                   selectedDeals.length > 0 ||
+                   minPrice > 0 ||
+                   maxPrice < MAX_PRICE_LIMIT ||
+                   sortBy !== "default" ||
+                   searchQuery.trim() !== "";
+        }
 
         // Render Grid Produk
         function renderProducts() {
@@ -692,20 +885,30 @@
             const productCount = document.getElementById('product-count');
             const resetBtn = document.getElementById('reset-filter-btn');
 
-            const filtered = products.filter(p => {
-                const matchCat = selectedCategory === "Semua" || p.category === selectedCategory;
+            let filtered = products.filter(p => {
+                const matchCat = selectedCategories.length === 0 || selectedCategories.includes(p.category);
+                const matchSize = selectedSizes.length === 0 || p.sizes.some(s => selectedSizes.includes(s));
+                const matchAvail = selectedAvailability.length === 0 || selectedAvailability.includes(p.availability);
+                const matchDeal = selectedDeals.length === 0 || selectedDeals.includes(p.badgeType);
+                const matchPrice = p.price >= minPrice && p.price <= maxPrice;
                 const matchSearch = p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
                                     p.category.toLowerCase().includes(searchQuery.toLowerCase());
-                return matchCat && matchSearch;
+                return matchCat && matchSize && matchAvail && matchDeal && matchPrice && matchSearch;
             });
 
-            productCount.textContent = `Menampilkan ${filtered.length} produk${selectedCategory !== 'Semua' ? ` dalam kategori "${selectedCategory}"` : ''}`;
-            
-            if (selectedCategory !== "Semua" || searchQuery !== "") {
-                resetBtn.classList.remove('hidden');
-            } else {
-                resetBtn.classList.add('hidden');
+            // Sorting
+            if (sortBy === "price-asc") {
+                filtered.sort((a, b) => a.price - b.price);
+            } else if (sortBy === "price-desc") {
+                filtered.sort((a, b) => b.price - a.price);
+            } else if (sortBy === "rating-desc") {
+                filtered.sort((a, b) => b.rating - a.rating);
+            } else if (sortBy === "name-asc") {
+                filtered.sort((a, b) => a.name.localeCompare(b.name));
             }
+
+            productCount.textContent = `Menampilkan ${filtered.length} dari ${products.length} produk`;
+            resetBtn.classList.toggle('hidden', !hasActiveFilters());
 
             if (filtered.length === 0) {
                 grid.innerHTML = '';
@@ -716,9 +919,7 @@
             emptyState.classList.add('hidden');
             grid.innerHTML = filtered.map(product => `
                 <article class="group bg-obsidian-900 border border-zinc-800/80 hover:border-emerald-500/50 rounded-2xl overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1 hover:shadow-neon">
-                    <!-- Placeholder Image SVG -->
                     <div class="relative h-48 bg-gradient-to-br ${product.gradient} flex items-center justify-center p-6 overflow-hidden border-b border-zinc-800/60">
-                        <!-- Badge Diskon / Terlaris -->
                         <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg text-[11px] font-bold tracking-wide ${
                             product.badgeType === 'discount' 
                                 ? 'bg-emerald-500 text-obsidian-950' 
@@ -730,8 +931,6 @@
                             ${product.svg}
                         </div>
                     </div>
-
-                    <!-- Card Content -->
                     <div class="p-5 flex-1 flex flex-col">
                         <div class="flex items-center justify-between gap-2 mb-2">
                             <span class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400">${product.category}</span>
@@ -740,21 +939,15 @@
                                 <span class="text-[11px] text-zinc-500">(${product.reviews})</span>
                             </div>
                         </div>
-
                         <h3 class="text-base font-bold text-white group-hover:text-emerald-300 transition-colors mb-4 line-clamp-2">
                             ${product.name}
                         </h3>
-
                         <div class="mt-auto">
                             <div class="flex items-baseline gap-2 mb-4">
                                 <span class="text-lg font-extrabold text-white">${formatRupiah(product.price)}</span>
                                 ${product.originalPrice ? `<span class="text-xs text-zinc-500 line-through">${formatRupiah(product.originalPrice)}</span>` : ''}
                             </div>
-                            
-                            <button 
-                                onclick="addToCart(${product.id})"
-                                class="w-full py-2.5 px-4 rounded-xl bg-obsidian-800 hover:bg-emerald-500 text-emerald-400 hover:text-obsidian-950 border border-emerald-500/30 hover:border-emerald-500 font-bold text-sm flex items-center justify-center gap-2 transition-all active:scale-95"
-                            >
+                            <button onclick="addToCart(${product.id})" class="w-full py-2.5 px-4 rounded-xl bg-obsidian-800 hover:bg-emerald-500 text-emerald-400 hover:text-obsidian-950 border border-emerald-500/30 hover:border-emerald-500 font-bold text-sm flex items-center justify-center gap-2 transition-all active:scale-95">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 4v16m8-8H4"/>
                                 </svg>
@@ -766,41 +959,161 @@
             `).join('');
         }
 
-        // Tambah ke Keranjang
+        // Accordion Toggle Logic
+        document.querySelectorAll('.accordion-toggle').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const target = document.getElementById(btn.dataset.target);
+                const icon = btn.querySelector('svg');
+                target.classList.toggle('hidden');
+                icon.classList.toggle('-rotate-90');
+            });
+        });
+
+        // Mobile Filter Toggle
+        document.getElementById('mobile-filter-btn').addEventListener('click', () => {
+            document.getElementById('filter-sidebar').classList.toggle('hidden');
+        });
+
+        // Sort By Listener
+        document.getElementById('sort-select').addEventListener('change', (e) => {
+            sortBy = e.target.value;
+            renderProducts();
+        });
+
+        // Size Buttons Listener
+        document.querySelectorAll('.size-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const size = btn.dataset.size;
+                if (selectedSizes.includes(size)) {
+                    selectedSizes = selectedSizes.filter(s => s !== size);
+                    btn.classList.remove('bg-emerald-500', 'text-obsidian-950', 'border-emerald-500');
+                    btn.classList.add('bg-obsidian-950', 'text-zinc-300', 'border-zinc-800');
+                } else {
+                    selectedSizes.push(size);
+                    btn.classList.remove('bg-obsidian-950', 'text-zinc-300', 'border-zinc-800');
+                    btn.classList.add('bg-emerald-500', 'text-obsidian-950', 'border-emerald-500');
+                }
+                renderProducts();
+            });
+        });
+
+        // Availability Checkboxes
+        document.querySelectorAll('.avail-checkbox').forEach(cb => {
+            cb.addEventListener('change', () => {
+                selectedAvailability = cb.checked
+                    ? [...selectedAvailability, cb.value]
+                    : selectedAvailability.filter(v => v !== cb.value);
+                renderProducts();
+            });
+        });
+
+        // Deals Checkboxes
+        document.querySelectorAll('.deal-checkbox').forEach(cb => {
+            cb.addEventListener('change', () => {
+                selectedDeals = cb.checked
+                    ? [...selectedDeals, cb.value]
+                    : selectedDeals.filter(v => v !== cb.value);
+                renderProducts();
+            });
+        });
+
+        // Dual Price Range Slider Logic
+        const minRange = document.getElementById('price-min-range');
+        const maxRange = document.getElementById('price-max-range');
+        const minLabel = document.getElementById('price-min-label');
+        const maxLabel = document.getElementById('price-max-label');
+        const trackActive = document.getElementById('price-track-active');
+
+        function updatePriceSlider() {
+            let minVal = parseInt(minRange.value, 10);
+            let maxVal = parseInt(maxRange.value, 10);
+            if (minVal > maxVal) {
+                [minVal, maxVal] = [maxVal, minVal];
+            }
+            minPrice = minVal;
+            maxPrice = maxVal;
+            minLabel.textContent = formatRupiah(minPrice);
+            maxLabel.textContent = formatRupiah(maxPrice);
+
+            const leftPct = (minPrice / MAX_PRICE_LIMIT) * 100;
+            const rightPct = 100 - (maxPrice / MAX_PRICE_LIMIT) * 100;
+            trackActive.style.left = `${leftPct}%`;
+            trackActive.style.right = `${rightPct}%`;
+            renderProducts();
+        }
+        minRange.addEventListener('input', updatePriceSlider);
+        maxRange.addEventListener('input', updatePriceSlider);
+
+        // Reset All Filters
+        function resetFilters() {
+            selectedCategories = [];
+            selectedSizes = [];
+            selectedAvailability = [];
+            selectedDeals = [];
+            sortBy = "default";
+            minPrice = 0;
+            maxPrice = MAX_PRICE_LIMIT;
+            searchQuery = "";
+
+            document.getElementById('sort-select').value = "default";
+            document.getElementById('navbar-search').value = "";
+            const mobSearch = document.getElementById('mobile-search');
+            if (mobSearch) mobSearch.value = "";
+
+            minRange.value = 0;
+            maxRange.value = MAX_PRICE_LIMIT;
+            minLabel.textContent = formatRupiah(0);
+            maxLabel.textContent = formatRupiah(MAX_PRICE_LIMIT);
+            trackActive.style.left = "0%";
+            trackActive.style.right = "0%";
+
+            document.querySelectorAll('.avail-checkbox, .deal-checkbox').forEach(cb => cb.checked = false);
+            document.querySelectorAll('.size-btn').forEach(btn => {
+                btn.classList.remove('bg-emerald-500', 'text-obsidian-950', 'border-emerald-500');
+                btn.classList.add('bg-obsidian-950', 'text-zinc-300', 'border-zinc-800');
+            });
+
+            renderCategoryCheckboxes();
+            renderProducts();
+        }
+        document.getElementById('reset-filter-btn').addEventListener('click', resetFilters);
+
+        // Search Real-time (Desktop & Mobile)
+        const handleSearch = (e) => {
+            searchQuery = e.target.value;
+            const navSearch = document.getElementById('navbar-search');
+            const mobSearch = document.getElementById('mobile-search');
+            if (navSearch && navSearch !== e.target) navSearch.value = searchQuery;
+            if (mobSearch && mobSearch !== e.target) mobSearch.value = searchQuery;
+            renderProducts();
+        };
+        document.getElementById('navbar-search').addEventListener('input', handleSearch);
+        document.getElementById('mobile-search').addEventListener('input', handleSearch);
+
+        // Keranjang Logic
         function addToCart(productId) {
             const product = products.find(p => p.id === productId);
             if (!product) return;
-
             const existing = cart.find(item => item.id === productId);
-            if (existing) {
-                existing.qty += 1;
-            } else {
-                cart.push({ ...product, qty: 1 });
-            }
-
+            if (existing) existing.qty += 1;
+            else cart.push({ ...product, qty: 1 });
             updateCartUI();
             showToast(`${product.name} ditambahkan ke keranjang!`);
         }
 
-        // Ubah Jumlah Item
         function updateQty(productId, delta) {
             const item = cart.find(i => i.id === productId);
             if (!item) return;
-
             item.qty += delta;
-            if (item.qty <= 0) {
-                cart = cart.filter(i => i.id !== productId);
-            }
+            if (item.qty <= 0) cart = cart.filter(i => i.id !== productId);
             updateCartUI();
         }
 
-        // Hapus Item
         function removeFromCart(productId) {
             cart = cart.filter(i => i.id !== productId);
             updateCartUI();
         }
 
-        // Update UI Keranjang (Badge + Drawer)
         function updateCartUI() {
             const badge = document.getElementById('cart-badge');
             const drawerCount = document.getElementById('drawer-count');
@@ -812,15 +1125,9 @@
             const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
             const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
 
-            // Update Badge
             badge.textContent = totalItems;
-            if (totalItems > 0) {
-                badge.classList.remove('scale-0');
-                badge.classList.add('scale-100');
-            } else {
-                badge.classList.remove('scale-100');
-                badge.classList.add('scale-0');
-            }
+            badge.classList.toggle('scale-0', totalItems === 0);
+            badge.classList.toggle('scale-100', totalItems > 0);
 
             drawerCount.textContent = `${totalItems} item`;
             subtotalEl.textContent = formatRupiah(subtotal);
@@ -872,7 +1179,6 @@
         // Toggle Drawer Keranjang
         const cartDrawer = document.getElementById('cart-drawer');
         const cartBackdrop = document.getElementById('cart-backdrop');
-
         function openCart() {
             cartBackdrop.classList.remove('hidden');
             setTimeout(() => {
@@ -881,16 +1187,12 @@
             }, 10);
             document.body.style.overflow = 'hidden';
         }
-
         function closeCart() {
             cartBackdrop.classList.add('opacity-0');
             cartDrawer.classList.add('translate-x-full');
-            setTimeout(() => {
-                cartBackdrop.classList.add('hidden');
-            }, 300);
+            setTimeout(() => cartBackdrop.classList.add('hidden'), 300);
             document.body.style.overflow = '';
         }
-
         document.getElementById('cart-toggle-btn').addEventListener('click', openCart);
         document.getElementById('cart-close-btn').addEventListener('click', closeCart);
         cartBackdrop.addEventListener('click', closeCart);
@@ -902,18 +1204,15 @@
             const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
             const total = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
             const randomId = Math.floor(10000 + Math.random() * 90000);
-
             document.getElementById('order-id').textContent = `#VA-${randomId}`;
             document.getElementById('order-items').textContent = `${totalItems} item`;
             document.getElementById('order-total').textContent = formatRupiah(total);
-
             closeCart();
             checkoutModal.classList.remove('hidden');
             checkoutModal.classList.add('flex');
             cart = [];
             updateCartUI();
         });
-
         document.getElementById('close-modal-btn').addEventListener('click', () => {
             checkoutModal.classList.add('hidden');
             checkoutModal.classList.remove('flex');
@@ -924,23 +1223,15 @@
             const container = document.getElementById('toast-container');
             const toast = document.createElement('div');
             toast.className = 'flex items-center gap-2.5 bg-obsidian-900 border border-emerald-500/50 text-white px-4 py-3 rounded-xl shadow-neon text-sm font-medium transform translate-y-4 opacity-0 transition-all duration-300 pointer-events-auto';
-            toast.innerHTML = `
-                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                <span>${message}</span>
-            `;
+            toast.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span><span>${message}</span>`;
             container.appendChild(toast);
-
-            requestAnimationFrame(() => {
-                toast.classList.remove('translate-y-4', 'opacity-0');
-            });
-
+            requestAnimationFrame(() => toast.classList.remove('translate-y-4', 'opacity-0'));
             setTimeout(() => {
                 toast.classList.add('translate-y-4', 'opacity-0');
                 setTimeout(() => toast.remove(), 300);
             }, 2600);
         }
 
-        // Salin Kode Promo (kompatibel dengan iFrame)
         function copyPromoCode() {
             const code = "FumoStrike26";
             const tempInput = document.createElement("input");
@@ -952,54 +1243,10 @@
             showToast(`Kode promo "${code}" berhasil disalin!`);
         }
 
-        // Filter Kategori
-        document.querySelectorAll('.cat-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                document.querySelectorAll('.cat-btn').forEach(b => {
-                    b.className = 'cat-btn shrink-0 px-4 py-2 rounded-xl text-sm font-semibold bg-obsidian-900 text-zinc-300 border border-zinc-800 hover:border-emerald-500/50 hover:text-white transition-all';
-                });
-                btn.className = 'cat-btn active shrink-0 px-4 py-2 rounded-xl text-sm font-semibold bg-emerald-500 text-obsidian-950 shadow-neon transition-all';
-                selectedCategory = btn.dataset.category;
-                renderProducts();
-            });
-        });
-
-        // Search Real-time (Desktop & Mobile)
-        const handleSearch = (e) => {
-            searchQuery = e.target.value;
-            const navSearch = document.getElementById('navbar-search');
-            const mobSearch = document.getElementById('mobile-search');
-            if (navSearch && navSearch !== e.target) navSearch.value = searchQuery;
-            if (mobSearch && mobSearch !== e.target) mobSearch.value = searchQuery;
-            renderProducts();
-        };
-        document.getElementById('navbar-search').addEventListener('input', handleSearch);
-        document.getElementById('mobile-search').addEventListener('input', handleSearch);
-
-        // Reset Filters
-        function resetFilters() {
-            selectedCategory = "Semua";
-            searchQuery = "";
-            document.getElementById('navbar-search').value = "";
-            const mobSearch = document.getElementById('mobile-search');
-            if (mobSearch) mobSearch.value = "";
-            document.querySelectorAll('.cat-btn').forEach((b, idx) => {
-                if (idx === 0) {
-                    b.className = 'cat-btn active shrink-0 px-4 py-2 rounded-xl text-sm font-semibold bg-emerald-500 text-obsidian-950 shadow-neon transition-all';
-                } else {
-                    b.className = 'cat-btn shrink-0 px-4 py-2 rounded-xl text-sm font-semibold bg-obsidian-900 text-zinc-300 border border-zinc-800 hover:border-emerald-500/50 hover:text-white transition-all';
-                }
-            });
-            renderProducts();
-        }
-        document.getElementById('reset-filter-btn').addEventListener('click', resetFilters);
-
         // Mobile Menu Toggle
         const mobileMenuBtn = document.getElementById('mobile-menu-btn');
         const mobileMenu = document.getElementById('mobile-menu');
-        mobileMenuBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-        });
+        mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
         document.querySelectorAll('.mobile-nav-link').forEach(link => {
             link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
         });
@@ -1012,6 +1259,7 @@
         });
 
         // Inisialisasi awal
+        renderCategoryCheckboxes();
         renderProducts();
         updateCartUI();
     </script>
