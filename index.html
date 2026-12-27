@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="id" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Viper Alpha Store — Perlengkapan Gaming & Elektronik Modern</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        emerald: {
+                            400: '#34d399',
+                            500: '#10b981',
+                            600: '#059669',
+                            950: '#022c22',
+                        },
+                        neon: '#00ff88',
+                        obsidian: {
+                            950: '#070908',
+                            900: '#0d1110',
+                            800: '#151c1a',
+                            700: '#1f2926',
+                        }
+                    },
+                    boxShadow: {
+                        'neon': '0 0 20px -5px rgba(0, 255, 136, 0.35)',
+                        'neon-lg': '0 0 35px -5px rgba(0, 255, 136, 0.45)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar untuk tampilan dark mode yang elegan */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #070908;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1f2926;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #10b981;
+        }
+
+        /* Animasi halus untuk badge & glow */
+        @keyframes pulse-slow {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
+        }
+        .animate-pulse-slow {
+            animation: pulse-slow 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        .glass-panel {
+            background: rgba(13, 17, 16, 0.78);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+        .grid-bg {
+            background-image: 
+                linear-gradient(to right, rgba(16, 185, 129, 0.06) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(16, 185, 129, 0.06) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+    </style>
+</head>
+<body class="bg-obsidian-950 text-zinc-100 font-sans antialiased selection:bg-emerald-500 selection:text-obsidian-950 overflow-x-hidden">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- 1. NAVBAR STICKY -->
+    <header class="sticky top-0 z-50 glass-panel border-b border-zinc-800/80 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20 gap-4">
+                
+                <!-- Logo Viper Alpha Store -->
+                <a href="#beranda" class="flex items-center gap-3 shrink-0 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center shadow-neon group-hover:scale-105 transition-transform">
+                        <!-- Custom Viper SVG Icon -->
+                        <svg class="w-6 h-6 text-obsidian-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2L4 7v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V7l-8-5z"/>
+                            <path d="M8.5 10.5L12 16l3.5-5.5"/>
+                            <circle cx="9.5" cy="9" r="0.8" fill="currentColor"/>
+                            <circle cx="14.5" cy="9" r="0.8" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col leading-none">
+                        <span class="text-lg font-extrabold tracking-tight text-white group-hover:text-emerald-400 transition-colors">
+                            VIPER <span class="text-emerald-400">ALPHA</span>
+                        </span>
+                        <span class="text-[10px] font-semibold tracking-[0.22em] text-zinc-400 uppercase mt-0.5">Store Official</span>
+                    </div>
+                </a>
+
+                <!-- Menu Navigasi Desktop -->
+                <nav class="hidden lg:flex items-center gap-1 bg-obsidian-900/70 p-1.5 rounded-full border border-zinc-800/80">
+                    <a href="#beranda" class="px-4 py-1.5 rounded-full text-sm font-medium text-emerald-400 bg-emerald-500/10 transition-colors">Beranda</a>
+                    <a href="#produk" class="px-4 py-1.5 rounded-full text-sm font-medium text-zinc-300 hover:text-white hover:bg-zinc-800/70 transition-colors">Produk</a>
+                    <a href="#kategori" class="px-4 py-1.5 rounded-full text-sm font-medium text-zinc-300 hover:text-white hover:bg-zinc-800/70 transition-colors">Kategori</a>
+                    <a href="#promo" class="px-4 py-1.5 rounded-full text-sm font-medium text-zinc-300 hover:text-white hover:bg-zinc-800/70 transition-colors">Promo</a>
+                    <a href="#tentang" class="px-4 py-1.5 rounded-full text-sm font-medium text-zinc-300 hover:text-white hover:bg-zinc-800/70 transition-colors">Tentang</a>
+                </nav>
+
+                <!-- Search Bar & Actions -->
+                <div class="flex items-center gap-2 sm:gap-3 flex-1 lg:flex-initial justify-end">
+                    <!-- Desktop Search Bar -->
+                    <div class="relative hidden sm:block w-full max-w-[220px] md:max-w-[260px]">
+                        <svg class="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z"/>
+                        </svg>
+                        <input 
+                            type="text" 
+                            id="navbar-search"
+                            placeholder="Cari produk..." 
+                            class="w-full bg-obsidian-900 border border-zinc-800 focus:border-emerald-500/70 focus:ring-2 focus:ring-emerald-500/20 rounded-full pl-10 pr-4 py-2 text-sm text-zinc-100 placeholder-zinc-500 outline-none transition-all"
+                        >
+                    </div>
+
+                    <!-- Tombol Keranjang Belanja -->
+                    <button 
+                        id="cart-toggle-btn"
+                        aria-label="Buka keranjang belanja"
+                        class="relative p-2.5 rounded-full bg-obsidian-900 border border-zinc-800 hover:border-emerald-500/60 hover:bg-obsidian-800 text-zinc-200 hover:text-emerald-400 transition-all group"
+                    >
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+                        </svg>
+                        <span id="cart-badge" class="absolute -top-1 -right-1 min-w-[20px] h-5 px-1 rounded-full bg-emerald-400 text-obsidian-950 text-xs font-extrabold flex items-center justify-center shadow-neon transition-transform scale-0">
+                            0
+                        </span>
+                    </button>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button 
+                        id="mobile-menu-btn"
+                        aria-label="Menu navigasi"
+                        class="lg:hidden p-2.5 rounded-full bg-obsidian-900 border border-zinc-800 hover:border-emerald-500/60 text-zinc-200 transition-all"
+                    >
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden lg:hidden border-t border-zinc-800/80 bg-obsidian-900/95 backdrop-blur-xl px-4 py-4 space-y-3">
+            <!-- Mobile Search -->
+            <div class="relative sm:hidden">
+                <svg class="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z"/>
+                </svg>
+                <input 
+                    type="text" 
+                    id="mobile-search"
+                    placeholder="Cari gear, elektronik, apparel..." 
+                    class="w-full bg-obsidian-950 border border-zinc-800 focus:border-emerald-500 rounded-xl pl-10 pr-4 py-2.5 text-sm text-zinc-100 placeholder-zinc-500 outline-none"
+                >
+            </div>
+            <div class="flex flex-col gap-1">
+                <a href="#beranda" class="mobile-nav-link px-3 py-2.5 rounded-xl text-sm font-medium text-emerald-400 bg-emerald-500/10">Beranda</a>
+                <a href="#produk" class="mobile-nav-link px-3 py-2.5 rounded-xl text-sm font-medium text-zinc-300 hover:bg-zinc-800">Produk</a>
+                <a href="#kategori" class="mobile-nav-link px-3 py-2.5 rounded-xl text-sm font-medium text-zinc-300 hover:bg-zinc-800">Kategori</a>
+                <a href="#promo" class="mobile-nav-link px-3 py-2.5 rounded-xl text-sm font-medium text-zinc-300 hover:bg-zinc-800">Promo</a>
+                <a href="#tentang" class="mobile-nav-link px-3 py-2.5 rounded-xl text-sm font-medium text-zinc-300 hover:bg-zinc-800">Tentang</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- 2. HERO SECTION -->
+        <section id="beranda" class="relative overflow-hidden grid-bg pt-12 pb-20 md:pt-20 md:pb-28">
+            <!-- Ambient Glow Effects -->
+            <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[350px] bg-emerald-500/15 blur-[130px] rounded-full pointer-events-none"></div>
+            <div class="absolute bottom-0 right-0 w-[350px] h-[350px] bg-emerald-400/10 blur-[120px] rounded-full pointer-events-none"></div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="grid lg:grid-cols-12 gap-12 items-center">
+                    
+                    <!-- Hero Copywriting -->
+                    <div class="lg:col-span-7 text-center lg:text-left">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-semibold tracking-wide mb-6">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse-slow"></span>
+                            FLASH SALE AKHIR TAHUN • DISKON HINGGA 40%
+                        </div>
+                        
+                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-[1.1] mb-6">
+                            Dominasi Arena dengan <br class="hidden sm:block">
+                            <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 via-emerald-400 to-teal-300">
+                                Teknologi Alpha
+                            </span>
+                        </h1>
+
+                        <p class="text-zinc-400 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 mb-8 leading-relaxed">
+                            Temukan koleksi gaming gear pro-grade, elektronik mutakhir, aksesoris presisi, dan apparel streetwear eksklusif yang dirancang untuk performa tanpa kompromi.
+                        </p>
+
+                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                            <a href="#produk" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian-950 font-bold text-sm shadow-neon hover:shadow-neon-lg transition-all active:scale-95">
+                                <span>Belanja Sekarang</span>
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                                </svg>
+                            </a>
+                            <a href="#promo" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-obsidian-900 hover:bg-obsidian-800 border border-zinc-700 hover:border-emerald-500/50 text-zinc-200 font-semibold text-sm transition-all">
+                                Lihat Promo Spesial
+                            </a>
+                        </div>
+
+                        <!-- Statistik Singkat -->
+                        <div class="grid grid-cols-3 gap-4 sm:gap-8 mt-12 pt-8 border-t border-zinc-800/80 max-w-lg mx-auto lg:mx-0">
+                            <div>
+                                <div class="text-2xl sm:text-3xl font-extrabold text-white">50K<span class="text-emerald-400">+</span></div>
+                                <div class="text-xs sm:text-sm text-zinc-400 mt-1">Pelanggan Aktif</div>
+                            </div>
+                            <div>
+                                <div class="text-2xl sm:text-3xl font-extrabold text-white">4.9<span class="text-emerald-400">/5</span></div>
+                                <div class="text-xs sm:text-sm text-zinc-400 mt-1">Rating Ulasan</div>
+                            </div>
+                            <div>
+                                <div class="text-2xl sm:text-3xl font-extrabold text-white">24<span class="text-emerald-400">Jam</span></div>
+                                <div class="text-xs sm:text-sm text-zinc-400 mt-1">Pengiriman Cepat</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hero Visual Card -->
+                    <div class="lg:col-span-5 hidden md:block">
+                        <div class="relative rounded-3xl p-[1px] bg-gradient-to-br from-emerald-500/50 via-zinc-800 to-emerald-500/20 shadow-neon">
+                            <div class="bg-obsidian-900 rounded-[23px] p-8 overflow-hidden relative">
+                                <div class="absolute -top-12 -right-12 w-40 h-40 bg-emerald-500/20 blur-3xl rounded-full"></div>
+                                
+                                <div class="flex items-center justify-between mb-6">
+                                    <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+                                        HOT RELEASE
+                                    </span>
+                                    <span class="text-xs text-zinc-400 font-medium">Viper Series X</span>
+                                </div>
+
+                                <!-- Ilustrasi SVG Headset Gaming Futuristik -->
+                                <div class="w-full h-56 rounded-2xl bg-gradient-to-br from-obsidian-800 to-obsidian-950 border border-zinc-800 flex items-center justify-center mb-6 relative overflow-hidden">
+                                    <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(16,185,129,0.18),transparent_65%)]"></div>
+                                    <svg class="w-40 h-40 text-emerald-400 drop-shadow-[0_0_25px_rgba(0,255,136,0.35)]" viewBox="0 0 120 120" fill="none">
+                                        <path d="M24 66C24 44 40 28 60 28C80 28 96 44 96 66" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+                                        <rect x="16" y="58" width="18" height="34" rx="9" fill="#0d1110" stroke="currentColor" stroke-width="4"/>
+                                        <rect x="86" y="58" width="18" height="34" rx="9" fill="#0d1110" stroke="currentColor" stroke-width="4"/>
+                                        <path d="M34 86C34 94 46 98 60 98" stroke="#34d399" stroke-width="3" stroke-linecap="round"/>
+                                        <circle cx="62" cy="98" r="4" fill="#00ff88"/>
+                                        <line x1="25" y1="68" x2="25" y2="82" stroke="#00ff88" stroke-width="2" stroke-linecap="round"/>
+                                        <line x1="95" y1="68" x2="95" y2="82" stroke="#00ff88" stroke-width="2" stroke-linecap="round"/>
+                                    </svg>
+                                </div>
+
+                                <h3 class="text-xl font-bold text-white mb-1">Viper Alpha Pro Headset 7.1</h3>
+                                <p class="text-sm text-zinc-400 mb-5">Audio spasial 3D ultra-rendah latensi dengan driver 50mm neodymium.</p>
+                                
+                                <div class="flex items-center justify-between pt-4 border-t border-zinc-800/80">
+                                    <div>
+                                        <span class="text-xs text-zinc-500 line-through block">Rp 1.899.000</span>
+                                        <span class="text-2xl font-extrabold text-emerald-400">Rp 1.299.000</span>
+                                    </div>
+                                    <button onclick="addToCart(1)" class="px-5 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500 text-emerald-400 hover:text-obsidian-950 border border-emerald-500/40 font-bold text-sm transition-all">
+                                        + Keranjang
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- PROMO BANNER STRIP -->
+        <section id="promo" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16">
+            <div class="rounded-2xl bg-gradient-to-r from-obsidian-900 via-emerald-950/60 to-obsidian-900 border border-emerald-500/30 p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex items-center gap-4 text-center md:text-left">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center shrink-0 hidden sm:flex">
+                        <svg class="w-6 h-6 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h2 class="text-lg sm:text-xl font-bold text-white">Gratis Ongkir Seluruh Indonesia</h2>
+                        <p class="text-sm text-zinc-400">Gunakan kode promo <span class="text-emerald-400 font-bold tracking-wider bg-emerald-500/10 px-2 py-0.5 rounded">VIPERALPHA26</span> untuk potongan tambahan Rp 50.000.</p>
+                    </div>
+                </div>
+                <button onclick="copyPromoCode()" class="shrink-0 px-5 py-2.5 rounded-xl bg-obsidian-950 hover:bg-emerald-500 border border-emerald-500/50 text-emerald-400 hover:text-obsidian-950 font-semibold text-sm transition-all">
+                    Salin Kode Promo
+                </button>
+            </div>
+        </section>
+
+        <!-- 3 & 4. FILTER KATEGORI & GRID PRODUK -->
+        <section id="produk" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-24">
+            <div id="kategori" class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div>
+                    <span class="text-emerald-400 text-xs font-bold uppercase tracking-widest">Katalog Unggulan</span>
+                    <h2 class="text-3xl font-extrabold text-white mt-1">Jelajahi Produk Terbaik</h2>
+                </div>
+
+                <!-- Filter Kategori Pills -->
+                <div id="category-filters" class="flex items-center gap-2 overflow-x-auto pb-2 md:pb-0">
+                    <button data-category="Semua" class="cat-btn active shrink-0 px-4 py-2 rounded-xl text-sm font-semibold bg-emerald-500 text-obsidian-950 shadow-neon transition-all">Semua</button>
+                    <button data-category="Gaming Gear" class="cat-btn shrink-0 px-4 py-2 rounded-xl text-sm font-semibold bg-obsidian-900 text-zinc-300 border border-zinc-800 hover:border-emerald-500/50 hover:text-white transition-all">Gaming Gear</button>
+                    <button data-category="Elektronik" class="cat-btn shrink-0 px-4 py-2 rounded-xl text-sm font-semibold bg-obsidian-900 text-zinc-300 border border-zinc-800 hover:border-emerald-500/50 hover:text-white transition-all">Elektronik</button>
+                    <button data-category="Aksesoris" class="cat-btn shrink-0 px-4 py-2 rounded-xl text-sm font-semibold bg-obsidian-900 text-zinc-300 border border-zinc-800 hover:border-emerald-500/50 hover:text-white transition-all">Aksesoris</button>
+                    <button data-category="Apparel" class="cat-btn shrink-0 px-4 py-2 rounded-xl text-sm font-semibold bg-obsidian-900 text-zinc-300 border border-zinc-800 hover:border-emerald-500/50 hover:text-white transition-all">Apparel</button>
+                </div>
+            </div>
+
+            <!-- Info hasil filter / pencarian -->
+            <div class="flex items-center justify-between mb-6 text-sm text-zinc-400">
+                <p id="product-count">Menampilkan 8 produk</p>
+                <button id="reset-filter-btn" class="hidden text-emerald-400 hover:underline font-medium">Reset Filter</button>
+            </div>
+
+            <!-- Product Grid Container -->
+            <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <!-- Kartu produk dirender secara dinamis via JavaScript -->
+            </div>
+
+            <!-- Empty State jika pencarian tidak ditemukan -->
+            <div id="empty-state" class="hidden text-center py-20 px-4 rounded-2xl bg-obsidian-900/50 border border-zinc-800/80 border-dashed">
+                <svg class="w-16 h-16 text-zinc-600 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                <h3 class="text-lg font-bold text-white mb-1">Produk Tidak Ditemukan</h3>
+                <p class="text-sm text-zinc-400 mb-5">Coba gunakan kata kunci pencarian lain atau pilih kategori "Semua".</p>
+                <button onclick="resetFilters()" class="px-5 py-2.5 rounded-xl bg-emerald-500 text-obsidian-950 font-bold text-sm hover:bg-emerald-400 transition-colors">
+                    Tampilkan Semua Produk
+                </button>
+            </div>
+        </section>
+
+        <!-- TENTANG / KEUNGGULAN SECTION -->
+        <section id="tentang" class="border-t border-zinc-800/80 bg-obsidian-900/40 py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-14">
+                    <span class="text-emerald-400 text-xs font-bold uppercase tracking-widest">Mengapa Viper Alpha?</span>
+                    <h2 class="text-3xl font-extrabold text-white mt-2">Standar Baru Belanja Gear & Tech</h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="p-6 rounded-2xl bg-obsidian-900 border border-zinc-800/80 hover:border-emerald-500/40 transition-colors">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">100% Produk Original</h3>
+                        <p class="text-sm text-zinc-400 leading-relaxed">Setiap item melalui inspeksi kualitas ketat dan dilengkapi garansi resmi hingga 2 tahun.</p>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-obsidian-900 border border-zinc-800/80 hover:border-emerald-500/40 transition-colors">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">Pengiriman Kilat</h3>
+                        <p class="text-sm text-zinc-400 leading-relaxed">Pesanan diproses di hari yang sama dengan opsi pengiriman instan dan reguler aman.</p>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-obsidian-900 border border-zinc-800/80 hover:border-emerald-500/40 transition-colors">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">Dukungan 24/7</h3>
+                        <p class="text-sm text-zinc-400 leading-relaxed">Tim teknis kami siap membantu konsultasi setup gaming maupun klaim garansi kapan saja.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 6. FOOTER LENGKAP -->
+    <footer class="bg-obsidian-950 border-t border-zinc-800/80 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+                <!-- Brand Info -->
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center">
+                            <svg class="w-5 h-5 text-obsidian-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                                <path d="M12 2L4 7v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V7l-8-5z"/>
+                                <path d="M8.5 10.5L12 16l3.5-5.5"/>
+                            </svg>
+                        </div>
+                        <span class="text-lg font-extrabold text-white">VIPER <span class="text-emerald-400">ALPHA</span></span>
+                    </div>
+                    <p class="text-sm text-zinc-400 leading-relaxed mb-5">
+                        Destinasi utama perlengkapan gaming, elektronik, aksesoris, dan apparel streetwear bergaya futuristik di Indonesia.
+                    </p>
+                    <!-- Social Media Icons -->
+                    <div class="flex items-center gap-3">
+                        <a href="#" aria-label="Instagram" class="w-9 h-9 rounded-lg bg-obsidian-900 border border-zinc-800 hover:border-emerald-500/60 flex items-center justify-center text-zinc-400 hover:text-emerald-400 transition-colors">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                        </a>
+                        <a href="#" aria-label="Twitter/X" class="w-9 h-9 rounded-lg bg-obsidian-900 border border-zinc-800 hover:border-emerald-500/60 flex items-center justify-center text-zinc-400 hover:text-emerald-400 transition-colors">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                        </a>
+                        <a href="#" aria-label="YouTube" class="w-9 h-9 rounded-lg bg-obsidian-900 border border-zinc-800 hover:border-emerald-500/60 flex items-center justify-center text-zinc-400 hover:text-emerald-400 transition-colors">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Tautan Cepat -->
+                <div>
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Navigasi</h4>
+                    <ul class="space-y-2.5 text-sm text-zinc-400">
+                        <li><a href="#beranda" class="hover:text-emerald-400 transition-colors">Beranda</a></li>
+                        <li><a href="#produk" class="hover:text-emerald-400 transition-colors">Semua Produk</a></li>
+                        <li><a href="#kategori" class="hover:text-emerald-400 transition-colors">Kategori Pilihan</a></li>
+                        <li><a href="#promo" class="hover:text-emerald-400 transition-colors">Promo & Diskon</a></li>
+                    </ul>
+                </div>
+
+                <!-- Informasi -->
+                <div>
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Bantuan</h4>
+                    <ul class="space-y-2.5 text-sm text-zinc-400">
+                        <li><a href="#tentang" class="hover:text-emerald-400 transition-colors">Tentang Kami</a></li>
+                        <li><a href="#" class="hover:text-emerald-400 transition-colors">Syarat & Ketentuan</a></li>
+                        <li><a href="#" class="hover:text-emerald-400 transition-colors">Kebijakan Privasi</a></li>
+                        <li><a href="#" class="hover:text-emerald-400 transition-colors">Klaim Garansi</a></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter -->
+                <div>
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Newsletter</h4>
+                    <p class="text-sm text-zinc-400 mb-4">Daftar untuk mendapatkan info rilis produk eksklusif & voucher diskon.</p>
+                    <form id="newsletter-form" class="flex flex-col sm:flex-row gap-2">
+                        <input 
+                            type="email" 
+                            required
+                            placeholder="email@kamu.com" 
+                            class="flex-1 bg-obsidian-900 border border-zinc-800 focus:border-emerald-500 rounded-xl px-4 py-2.5 text-sm text-white placeholder-zinc-500 outline-none"
+                        >
+                        <button type="submit" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian-950 font-bold text-sm transition-colors shrink-0">
+                            Daftar
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="pt-8 border-t border-zinc-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+                <p>&copy; 2026 Viper Alpha Store. Seluruh hak cipta dilindungi.</p>
+                <p>Dibuat dengan desain dark mode modern & aksen emerald.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 5. SIDEBAR / DRAWER KERANJANG BELANJA -->
+    <div id="cart-backdrop" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-[60] hidden transition-opacity duration-300 opacity-0"></div>
+    <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-obsidian-900 border-l border-zinc-800 z-[70] flex flex-col transform translate-x-full transition-transform duration-300 ease-out shadow-2xl">
+        <!-- Drawer Header -->
+        <div class="p-5 border-b border-zinc-800 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <h2 class="text-lg font-bold text-white">Keranjang Belanja</h2>
+                <span id="drawer-count" class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 text-xs font-bold">0 item</span>
+            </div>
+            <button id="cart-close-btn" class="p-2 rounded-xl bg-obsidian-800 hover:bg-zinc-700 text-zinc-300 transition-colors" aria-label="Tutup keranjang">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Cart Items List -->
+        <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-4">
+            <!-- Dirender via JS -->
+        </div>
+
+        <!-- Drawer Footer -->
+        <div class="p-5 border-t border-zinc-800 bg-obsidian-950/60 space-y-4">
+            <div class="space-y-2 text-sm">
+                <div class="flex justify-between text-zinc-400">
+                    <span>Subtotal</span>
+                    <span id="cart-subtotal" class="text-white font-semibold">Rp 0</span>
+                </div>
+                <div class="flex justify-between text-zinc-400">
+                    <span>Estimasi Ongkir</span>
+                    <span class="text-emerald-400 font-semibold">Gratis</span>
+                </div>
+                <div class="flex justify-between text-base font-bold pt-2 border-t border-zinc-800">
+                    <span class="text-white">Total Pembayaran</span>
+                    <span id="cart-total" class="text-emerald-400 text-lg">Rp 0</span>
+                </div>
+            </div>
+            <button 
+                id="checkout-btn"
+                disabled
+                class="w-full py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 disabled:bg-zinc-800 disabled:text-zinc-500 disabled:cursor-not-allowed text-obsidian-950 font-extrabold text-sm shadow-neon disabled:shadow-none transition-all"
+            >
+                Checkout Sekarang
+            </button>
+        </div>
+    </aside>
+
+    <!-- MODAL KONFIRMASI CHECKOUT -->
+    <div id="checkout-modal" class="fixed inset-0 z-[90] hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+        <div class="bg-obsidian-900 border border-emerald-500/40 rounded-3xl max-w-md w-full p-6 sm:p-8 text-center shadow-neon-lg relative">
+            <div class="w-16 h-16 rounded-2xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center mx-auto mb-5">
+                <svg class="w-8 h-8 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+                </svg>
+            </div>
+            <h3 class="text-2xl font-extrabold text-white mb-2">Pesanan Berhasil!</h3>
+            <p class="text-sm text-zinc-400 mb-6">
+                Terima kasih telah berbelanja di <span class="text-emerald-400 font-semibold">Viper Alpha Store</span>. Pesanan Anda sedang kami proses untuk segera dikirim.
+            </p>
+            <div class="bg-obsidian-950 rounded-2xl p-4 mb-6 text-left text-sm space-y-2 border border-zinc-800">
+                <div class="flex justify-between">
+                    <span class="text-zinc-400">ID Pesanan</span>
+                    <span id="order-id" class="text-white font-mono font-bold">#VA-89421</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-zinc-400">Total Item</span>
+                    <span id="order-items" class="text-white font-semibold">0 item</span>
+                </div>
+                <div class="flex justify-between pt-2 border-t border-zinc-800">
+                    <span class="text-zinc-400">Total Bayar</span>
+                    <span id="order-total" class="text-emerald-400 font-bold">Rp 0</span>
+                </div>
+            </div>
+            <button id="close-modal-btn" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian-950 font-bold text-sm transition-colors">
+                Selesai & Lanjut Belanja
+            </button>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // Data Produk Mock Viper Alpha Store
+        const products = [
+            {
+                id: 1,
+                name: "Viper Alpha Pro Headset 7.1",
+                category: "Gaming Gear",
+                price: 1299000,
+                originalPrice: 1899000,
+                rating: 4.9,
+                reviews: 412,
+                badge: "Diskon 32%",
+                badgeType: "discount",
+                gradient: "from-emerald-950 via-obsidian-800 to-obsidian-900",
+                svg: `<svg class="w-24 h-24 text-emerald-400" viewBox="0 0 120 120" fill="none"><path d="M24 66C24 44 40 28 60 28C80 28 96 44 96 66" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><rect x="16" y="58" width="18" height="34" rx="9" fill="#0d1110" stroke="currentColor" stroke-width="4"/><rect x="86" y="58" width="18" height="34" rx="9" fill="#0d1110" stroke="currentColor" stroke-width="4"/><path d="M34 86C34 94 46 98 60 98" stroke="#34d399" stroke-width="3" stroke-linecap="round"/><circle cx="62" cy="98" r="4" fill="#00ff88"/></svg>`
+            },
+            {
+                id: 2,
+                name: "Mechanical Keyboard Alpha-75",
+                category: "Gaming Gear",
+                price: 949000,
+                originalPrice: 1250000,
+                rating: 4.8,
+                reviews: 289,
+                badge: "Terlaris",
+                badgeType: "best",
+                gradient: "from-teal-950 via-obsidian-800 to-obsidian-900",
+                svg: `<svg class="w-28 h-24 text-emerald-400" viewBox="0 0 120 90" fill="none"><rect x="10" y="20" width="100" height="50" rx="8" fill="#0d1110" stroke="currentColor" stroke-width="3.5"/><rect x="20" y="30" width="10" height="8" rx="2" fill="currentColor"/><rect x="34" y="30" width="10" height="8" rx="2" fill="currentColor" opacity="0.7"/><rect x="48" y="30" width="10" height="8" rx="2" fill="currentColor" opacity="0.7"/><rect x="62" y="30" width="10" height="8" rx="2" fill="currentColor" opacity="0.7"/><rect x="76" y="30" width="10" height="8" rx="2" fill="currentColor" opacity="0.7"/><rect x="90" y="30" width="10" height="8" rx="2" fill="#00ff88"/><rect x="20" y="42" width="16" height="8" rx="2" fill="currentColor" opacity="0.5"/><rect x="40" y="42" width="42" height="8" rx="2" fill="currentColor"/><rect x="86" y="42" width="14" height="8" rx="2" fill="currentColor" opacity="0.5"/><rect x="32" y="54" width="56" height="8" rx="2" fill="#34d399" opacity="0.8"/></svg>`
+            },
+            {
+                id: 3,
+                name: "Mouse Wireless Ultralight 49g",
+                category: "Gaming Gear",
+                price: 799000,
+                originalPrice: null,
+                rating: 4.9,
+                reviews: 198,
+                badge: "Terlaris",
+                badgeType: "best",
+                gradient: "from-obsidian-800 via-emerald-950/60 to-obsidian-900",
+                svg: `<svg class="w-20 h-24 text-emerald-400" viewBox="0 0 80 120" fill="none"><rect x="16" y="14" width="48" height="92" rx="24" fill="#0d1110" stroke="currentColor" stroke-width="4"/><line x1="40" y1="14" x2="40" y2="52" stroke="currentColor" stroke-width="3"/><rect x="36" y="28" width="8" height="16" rx="4" fill="#00ff88"/><path d="M26 78C26 86 32 92 40 92C48 92 54 86 54 78" stroke="#34d399" stroke-width="2.5" stroke-linecap="round"/></svg>`
+            },
+            {
+                id: 4,
+                name: "Monitor Curved 27\" 165Hz QHD",
+                category: "Elektronik",
+                price: 3499000,
+                originalPrice: 4199000,
+                rating: 4.9,
+                reviews: 154,
+                badge: "Diskon 17%",
+                badgeType: "discount",
+                gradient: "from-zinc-900 via-emerald-950/50 to-obsidian-950",
+                svg: `<svg class="w-28 h-24 text-emerald-400" viewBox="0 0 120 96" fill="none"><path d="M12 18C38 12 82 12 108 18V66C82 60 38 60 12 66V18Z" fill="#0d1110" stroke="currentColor" stroke-width="3.5"/><path d="M52 64V80H68V64" stroke="currentColor" stroke-width="3"/><line x1="38" y1="80" x2="82" y2="80" stroke="#00ff88" stroke-width="4" stroke-linecap="round"/><path d="M24 38L44 30L64 46L92 26" stroke="#34d399" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+            },
+            {
+                id: 5,
+                name: "Earbuds TWS Cyber-Low Latency",
+                category: "Elektronik",
+                price: 529000,
+                originalPrice: 699000,
+                rating: 4.7,
+                reviews: 320,
+                badge: "Diskon 24%",
+                badgeType: "discount",
+                gradient: "from-emerald-950/80 via-obsidian-900 to-obsidian-800",
+                svg: `<svg class="w-24 h-24 text-emerald-400" viewBox="0 0 100 100" fill="none"><rect x="20" y="34" width="60" height="48" rx="18" fill="#0d1110" stroke="currentColor" stroke-width="3.5"/><path d="M20 52H80" stroke="currentColor" stroke-width="2.5"/><circle cx="50" cy="64" r="3" fill="#00ff88"/><circle cx="38" cy="24" r="8" fill="#0d1110" stroke="#34d399" stroke-width="3"/><circle cx="62" cy="24" r="8" fill="#0d1110" stroke="#34d399" stroke-width="3"/></svg>`
+            },
+            {
+                id: 6,
+                name: "Deskmat XXL Viper Stealth",
+                category: "Aksesoris",
+                price: 219000,
+                originalPrice: null,
+                rating: 4.8,
+                reviews: 512,
+                badge: "Terlaris",
+                badgeType: "best",
+                gradient: "from-obsidian-800 via-zinc-900 to-emerald-950/70",
+                svg: `<svg class="w-28 h-24 text-emerald-400" viewBox="0 0 120 80" fill="none"><rect x="10" y="16" width="100" height="48" rx="8" fill="#0d1110" stroke="currentColor" stroke-width="3.5"/><path d="M24 52L46 28L66 48L94 24" stroke="#00ff88" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="18" y="24" width="84" height="32" rx="4" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" opacity="0.5"/></svg>`
+            },
+            {
+                id: 7,
+                name: "USB-C Hub 8-in-1 Aluminum",
+                category: "Aksesoris",
+                price: 389000,
+                originalPrice: 499000,
+                rating: 4.7,
+                reviews: 127,
+                badge: "Diskon 22%",
+                badgeType: "discount",
+                gradient: "from-zinc-900 via-obsidian-800 to-emerald-950/60",
+                svg: `<svg class="w-28 h-24 text-emerald-400" viewBox="0 0 120 80" fill="none"><rect x="24" y="26" width="76" height="28" rx="6" fill="#0d1110" stroke="currentColor" stroke-width="3.5"/><path d="M24 40H10" stroke="#34d399" stroke-width="4" stroke-linecap="round"/><rect x="36" y="35" width="10" height="10" rx="2" fill="currentColor"/><rect x="52" y="35" width="10" height="10" rx="2" fill="currentColor"/><rect x="68" y="35" width="10" height="10" rx="2" fill="#00ff88"/><circle cx="88" cy="40" r="3" fill="#00ff88"/></svg>`
+            },
+            {
+                id: 8,
+                name: "Hoodie Oversize Viper Alpha",
+                category: "Apparel",
+                price: 449000,
+                originalPrice: null,
+                rating: 4.9,
+                reviews: 243,
+                badge: "Terlaris",
+                badgeType: "best",
+                gradient: "from-emerald-950/60 via-obsidian-900 to-zinc-900",
+                svg: `<svg class="w-24 h-24 text-emerald-400" viewBox="0 0 100 100" fill="none"><path d="M32 24C32 16 40 12 50 12C60 12 68 16 68 24L84 36L76 52L68 46V84H32V46L24 52L16 36L32 24Z" fill="#0d1110" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><path d="M44 48L50 58L56 48" stroke="#00ff88" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+            }
+        ];
+
+        // State Aplikasi
+        let selectedCategory = "Semua";
+        let searchQuery = "";
+        let cart = [];
+
+        // Format Rupiah
+        const formatRupiah = (amount) => {
+            return new Intl.NumberFormat('id-ID', {
+                style: 'currency',
+                currency: 'IDR',
+                minimumFractionDigits: 0
+            }).format(amount);
+        };
+
+        // Render Star Rating
+        const renderStars = (rating) => {
+            return `
+                <div class="flex items-center gap-1">
+                    <svg class="w-4 h-4 text-emerald-400 fill-current" viewBox="0 0 20 20">
+                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                    </svg>
+                    <span class="text-xs font-bold text-zinc-200">${rating}</span>
+                </div>
+            `;
+        };
+
+        // Render Grid Produk
+        function renderProducts() {
+            const grid = document.getElementById('product-grid');
+            const emptyState = document.getElementById('empty-state');
+            const productCount = document.getElementById('product-count');
+            const resetBtn = document.getElementById('reset-filter-btn');
+
+            const filtered = products.filter(p => {
+                const matchCat = selectedCategory === "Semua" || p.category === selectedCategory;
+                const matchSearch = p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                                    p.category.toLowerCase().includes(searchQuery.toLowerCase());
+                return matchCat && matchSearch;
+            });
+
+            productCount.textContent = `Menampilkan ${filtered.length} produk${selectedCategory !== 'Semua' ? ` dalam kategori "${selectedCategory}"` : ''}`;
+            
+            if (selectedCategory !== "Semua" || searchQuery !== "") {
+                resetBtn.classList.remove('hidden');
+            } else {
+                resetBtn.classList.add('hidden');
+            }
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map(product => `
+                <article class="group bg-obsidian-900 border border-zinc-800/80 hover:border-emerald-500/50 rounded-2xl overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1 hover:shadow-neon">
+                    <!-- Placeholder Image SVG -->
+                    <div class="relative h-48 bg-gradient-to-br ${product.gradient} flex items-center justify-center p-6 overflow-hidden border-b border-zinc-800/60">
+                        <!-- Badge Diskon / Terlaris -->
+                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg text-[11px] font-bold tracking-wide ${
+                            product.badgeType === 'discount' 
+                                ? 'bg-emerald-500 text-obsidian-950' 
+                                : 'bg-obsidian-950/90 text-emerald-400 border border-emerald-500/40'
+                        }">
+                            ${product.badge}
+                        </span>
+                        <div class="transform group-hover:scale-110 transition-transform duration-300 drop-shadow-[0_0_20px_rgba(0,255,136,0.2)]">
+                            ${product.svg}
+                        </div>
+                    </div>
+
+                    <!-- Card Content -->
+                    <div class="p-5 flex-1 flex flex-col">
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400">${product.category}</span>
+                            <div class="flex items-center gap-1.5">
+                                ${renderStars(product.rating)}
+                                <span class="text-[11px] text-zinc-500">(${product.reviews})</span>
+                            </div>
+                        </div>
+
+                        <h3 class="text-base font-bold text-white group-hover:text-emerald-300 transition-colors mb-4 line-clamp-2">
+                            ${product.name}
+                        </h3>
+
+                        <div class="mt-auto">
+                            <div class="flex items-baseline gap-2 mb-4">
+                                <span class="text-lg font-extrabold text-white">${formatRupiah(product.price)}</span>
+                                ${product.originalPrice ? `<span class="text-xs text-zinc-500 line-through">${formatRupiah(product.originalPrice)}</span>` : ''}
+                            </div>
+                            
+                            <button 
+                                onclick="addToCart(${product.id})"
+                                class="w-full py-2.5 px-4 rounded-xl bg-obsidian-800 hover:bg-emerald-500 text-emerald-400 hover:text-obsidian-950 border border-emerald-500/30 hover:border-emerald-500 font-bold text-sm flex items-center justify-center gap-2 transition-all active:scale-95"
+                            >
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 4v16m8-8H4"/>
+                                </svg>
+                                <span>Tambah ke Keranjang</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // Tambah ke Keranjang
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const existing = cart.find(item => item.id === productId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+
+            updateCartUI();
+            showToast(`${product.name} ditambahkan ke keranjang!`);
+        }
+
+        // Ubah Jumlah Item
+        function updateQty(productId, delta) {
+            const item = cart.find(i => i.id === productId);
+            if (!item) return;
+
+            item.qty += delta;
+            if (item.qty <= 0) {
+                cart = cart.filter(i => i.id !== productId);
+            }
+            updateCartUI();
+        }
+
+        // Hapus Item
+        function removeFromCart(productId) {
+            cart = cart.filter(i => i.id !== productId);
+            updateCartUI();
+        }
+
+        // Update UI Keranjang (Badge + Drawer)
+        function updateCartUI() {
+            const badge = document.getElementById('cart-badge');
+            const drawerCount = document.getElementById('drawer-count');
+            const container = document.getElementById('cart-items-container');
+            const subtotalEl = document.getElementById('cart-subtotal');
+            const totalEl = document.getElementById('cart-total');
+            const checkoutBtn = document.getElementById('checkout-btn');
+
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            // Update Badge
+            badge.textContent = totalItems;
+            if (totalItems > 0) {
+                badge.classList.remove('scale-0');
+                badge.classList.add('scale-100');
+            } else {
+                badge.classList.remove('scale-100');
+                badge.classList.add('scale-0');
+            }
+
+            drawerCount.textContent = `${totalItems} item`;
+            subtotalEl.textContent = formatRupiah(subtotal);
+            totalEl.textContent = formatRupiah(subtotal);
+            checkoutBtn.disabled = totalItems === 0;
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-16">
+                        <div class="w-16 h-16 rounded-2xl bg-obsidian-800 border border-zinc-700 flex items-center justify-center mb-4 text-zinc-500">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+                            </svg>
+                        </div>
+                        <p class="text-white font-bold mb-1">Keranjang masih kosong</p>
+                        <p class="text-xs text-zinc-400">Yuk, pilih gaming gear & aksesoris favoritmu!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = cart.map(item => `
+                <div class="flex gap-4 p-3.5 rounded-2xl bg-obsidian-950/80 border border-zinc-800/80">
+                    <div class="w-20 h-20 rounded-xl bg-gradient-to-br ${item.gradient} flex items-center justify-center shrink-0 border border-zinc-800 p-2">
+                        <div class="scale-50">${item.svg}</div>
+                    </div>
+                    <div class="flex-1 min-w-0 flex flex-col justify-between">
+                        <div class="flex items-start justify-between gap-2">
+                            <h4 class="text-sm font-bold text-white truncate">${item.name}</h4>
+                            <button onclick="removeFromCart(${item.id})" class="text-zinc-500 hover:text-red-400 transition-colors shrink-0" aria-label="Hapus item">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="flex items-center justify-between mt-2">
+                            <span class="text-sm font-extrabold text-emerald-400">${formatRupiah(item.price * item.qty)}</span>
+                            <div class="flex items-center gap-2 bg-obsidian-900 border border-zinc-800 rounded-lg p-0.5">
+                                <button onclick="updateQty(${item.id}, -1)" class="w-6 h-6 rounded-md hover:bg-zinc-800 text-zinc-300 font-bold flex items-center justify-center transition-colors">-</button>
+                                <span class="text-xs font-bold text-white w-5 text-center">${item.qty}</span>
+                                <button onclick="updateQty(${item.id}, 1)" class="w-6 h-6 rounded-md hover:bg-zinc-800 text-zinc-300 font-bold flex items-center justify-center transition-colors">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Toggle Drawer Keranjang
+        const cartDrawer = document.getElementById('cart-drawer');
+        const cartBackdrop = document.getElementById('cart-backdrop');
+
+        function openCart() {
+            cartBackdrop.classList.remove('hidden');
+            setTimeout(() => {
+                cartBackdrop.classList.remove('opacity-0');
+                cartDrawer.classList.remove('translate-x-full');
+            }, 10);
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCart() {
+            cartBackdrop.classList.add('opacity-0');
+            cartDrawer.classList.add('translate-x-full');
+            setTimeout(() => {
+                cartBackdrop.classList.add('hidden');
+            }, 300);
+            document.body.style.overflow = '';
+        }
+
+        document.getElementById('cart-toggle-btn').addEventListener('click', openCart);
+        document.getElementById('cart-close-btn').addEventListener('click', closeCart);
+        cartBackdrop.addEventListener('click', closeCart);
+
+        // Checkout Modal
+        const checkoutModal = document.getElementById('checkout-modal');
+        document.getElementById('checkout-btn').addEventListener('click', () => {
+            if (cart.length === 0) return;
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            const total = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const randomId = Math.floor(10000 + Math.random() * 90000);
+
+            document.getElementById('order-id').textContent = `#VA-${randomId}`;
+            document.getElementById('order-items').textContent = `${totalItems} item`;
+            document.getElementById('order-total').textContent = formatRupiah(total);
+
+            closeCart();
+            checkoutModal.classList.remove('hidden');
+            checkoutModal.classList.add('flex');
+            cart = [];
+            updateCartUI();
+        });
+
+        document.getElementById('close-modal-btn').addEventListener('click', () => {
+            checkoutModal.classList.add('hidden');
+            checkoutModal.classList.remove('flex');
+        });
+
+        // Toast Notification
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'flex items-center gap-2.5 bg-obsidian-900 border border-emerald-500/50 text-white px-4 py-3 rounded-xl shadow-neon text-sm font-medium transform translate-y-4 opacity-0 transition-all duration-300 pointer-events-auto';
+            toast.innerHTML = `
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                <span>${message}</span>
+            `;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-4', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-4', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 2600);
+        }
+
+        // Salin Kode Promo (kompatibel dengan iFrame)
+        function copyPromoCode() {
+            const code = "VIPERALPHA26";
+            const tempInput = document.createElement("input");
+            tempInput.value = code;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempInput);
+            showToast(`Kode promo "${code}" berhasil disalin!`);
+        }
+
+        // Filter Kategori
+        document.querySelectorAll('.cat-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.cat-btn').forEach(b => {
+                    b.className = 'cat-btn shrink-0 px-4 py-2 rounded-xl text-sm font-semibold bg-obsidian-900 text-zinc-300 border border-zinc-800 hover:border-emerald-500/50 hover:text-white transition-all';
+                });
+                btn.className = 'cat-btn active shrink-0 px-4 py-2 rounded-xl text-sm font-semibold bg-emerald-500 text-obsidian-950 shadow-neon transition-all';
+                selectedCategory = btn.dataset.category;
+                renderProducts();
+            });
+        });
+
+        // Search Real-time (Desktop & Mobile)
+        const handleSearch = (e) => {
+            searchQuery = e.target.value;
+            const navSearch = document.getElementById('navbar-search');
+            const mobSearch = document.getElementById('mobile-search');
+            if (navSearch && navSearch !== e.target) navSearch.value = searchQuery;
+            if (mobSearch && mobSearch !== e.target) mobSearch.value = searchQuery;
+            renderProducts();
+        };
+        document.getElementById('navbar-search').addEventListener('input', handleSearch);
+        document.getElementById('mobile-search').addEventListener('input', handleSearch);
+
+        // Reset Filters
+        function resetFilters() {
+            selectedCategory = "Semua";
+            searchQuery = "";
+            document.getElementById('navbar-search').value = "";
+            const mobSearch = document.getElementById('mobile-search');
+            if (mobSearch) mobSearch.value = "";
+            document.querySelectorAll('.cat-btn').forEach((b, idx) => {
+                if (idx === 0) {
+                    b.className = 'cat-btn active shrink-0 px-4 py-2 rounded-xl text-sm font-semibold bg-emerald-500 text-obsidian-950 shadow-neon transition-all';
+                } else {
+                    b.className = 'cat-btn shrink-0 px-4 py-2 rounded-xl text-sm font-semibold bg-obsidian-900 text-zinc-300 border border-zinc-800 hover:border-emerald-500/50 hover:text-white transition-all';
+                }
+            });
+            renderProducts();
+        }
+        document.getElementById('reset-filter-btn').addEventListener('click', resetFilters);
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Newsletter Form
+        document.getElementById('newsletter-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            showToast('Terima kasih! Email kamu berhasil terdaftar di newsletter.');
+            e.target.reset();
+        });
+
+        // Inisialisasi awal
+        renderProducts();
+        updateCartUI();
+    </script>
+</body>
+</html>
