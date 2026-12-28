@@ -126,12 +126,13 @@
             <div class="flex items-center justify-between h-16 md:h-20 gap-4">
                 
                 <!-- Logo Fumo Strike Store -->
-                <a href="#beranda" class="flex items-center gap-3 shrink-0 group">
+                <a href="#beranda" onclick="navigateToHome('#beranda')" class="flex items-center gap-3 shrink-0 group">
                     <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center shadow-neon overflow-hidden group-hover:scale-105 transition-transform">
                         <img 
                             src="logo.png" 
                             alt="Logo Fumo Strike" 
                             class="w-full h-full object-cover"
+                            onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'text-obsidian-950 font-black text-lg\'>FS</span>';"
                         >
                     </div>
                     <div class="flex flex-col leading-none">
@@ -144,11 +145,11 @@
 
                 <!-- Menu Navigasi Desktop -->
                 <nav class="hidden lg:flex items-center gap-1 bg-obsidian-900/70 p-1.5 rounded-full border border-zinc-800/80">
-                    <a href="#beranda" class="px-4 py-1.5 rounded-full text-sm font-medium text-emerald-400 bg-emerald-500/10 transition-colors">Beranda</a>
-                    <a href="#produk" class="px-4 py-1.5 rounded-full text-sm font-medium text-zinc-300 hover:text-white hover:bg-zinc-800/70 transition-colors">Produk</a>
-                    <a href="#kategori" class="px-4 py-1.5 rounded-full text-sm font-medium text-zinc-300 hover:text-white hover:bg-zinc-800/70 transition-colors">Kategori</a>
-                    <a href="#promo" class="px-4 py-1.5 rounded-full text-sm font-medium text-zinc-300 hover:text-white hover:bg-zinc-800/70 transition-colors">Promo</a>
-                    <a href="#tentang" class="px-4 py-1.5 rounded-full text-sm font-medium text-zinc-300 hover:text-white hover:bg-zinc-800/70 transition-colors">Tentang</a>
+                    <a href="#beranda" onclick="navigateToHome('#beranda')" class="px-4 py-1.5 rounded-full text-sm font-medium text-emerald-400 bg-emerald-500/10 transition-colors">Beranda</a>
+                    <a href="#produk" onclick="navigateToHome('#produk')" class="px-4 py-1.5 rounded-full text-sm font-medium text-zinc-300 hover:text-white hover:bg-zinc-800/70 transition-colors">Produk</a>
+                    <a href="#kategori" onclick="navigateToHome('#kategori')" class="px-4 py-1.5 rounded-full text-sm font-medium text-zinc-300 hover:text-white hover:bg-zinc-800/70 transition-colors">Kategori</a>
+                    <a href="#promo" onclick="navigateToHome('#promo')" class="px-4 py-1.5 rounded-full text-sm font-medium text-zinc-300 hover:text-white hover:bg-zinc-800/70 transition-colors">Promo</a>
+                    <a href="#tentang" onclick="navigateToHome('#tentang')" class="px-4 py-1.5 rounded-full text-sm font-medium text-zinc-300 hover:text-white hover:bg-zinc-800/70 transition-colors">Tentang</a>
                 </nav>
 
                 <!-- Search Bar & Actions -->
@@ -205,16 +206,17 @@
                 >
             </div>
             <div class="flex flex-col gap-1">
-                <a href="#beranda" class="mobile-nav-link px-3 py-2.5 rounded-xl text-sm font-medium text-emerald-400 bg-emerald-500/10">Beranda</a>
-                <a href="#produk" class="mobile-nav-link px-3 py-2.5 rounded-xl text-sm font-medium text-zinc-300 hover:bg-zinc-800">Produk</a>
-                <a href="#kategori" class="mobile-nav-link px-3 py-2.5 rounded-xl text-sm font-medium text-zinc-300 hover:bg-zinc-800">Kategori</a>
-                <a href="#promo" class="mobile-nav-link px-3 py-2.5 rounded-xl text-sm font-medium text-zinc-300 hover:bg-zinc-800">Promo</a>
-                <a href="#tentang" class="mobile-nav-link px-3 py-2.5 rounded-xl text-sm font-medium text-zinc-300 hover:bg-zinc-800">Tentang</a>
+                <a href="#beranda" onclick="navigateToHome('#beranda')" class="mobile-nav-link px-3 py-2.5 rounded-xl text-sm font-medium text-emerald-400 bg-emerald-500/10">Beranda</a>
+                <a href="#produk" onclick="navigateToHome('#produk')" class="mobile-nav-link px-3 py-2.5 rounded-xl text-sm font-medium text-zinc-300 hover:bg-zinc-800">Produk</a>
+                <a href="#kategori" onclick="navigateToHome('#kategori')" class="mobile-nav-link px-3 py-2.5 rounded-xl text-sm font-medium text-zinc-300 hover:bg-zinc-800">Kategori</a>
+                <a href="#promo" onclick="navigateToHome('#promo')" class="mobile-nav-link px-3 py-2.5 rounded-xl text-sm font-medium text-zinc-300 hover:bg-zinc-800">Promo</a>
+                <a href="#tentang" onclick="navigateToHome('#tentang')" class="mobile-nav-link px-3 py-2.5 rounded-xl text-sm font-medium text-zinc-300 hover:bg-zinc-800">Tentang</a>
             </div>
         </div>
     </header>
 
-    <main>
+    <!-- HALAMAN UTAMA (KATALOG) -->
+    <main id="catalog-main">
         <!-- 2. HERO SECTION -->
         <section id="beranda" class="relative overflow-hidden grid-bg pt-12 pb-20 md:pt-20 md:pb-28">
             <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[350px] bg-emerald-500/15 blur-[130px] rounded-full pointer-events-none"></div>
@@ -275,16 +277,29 @@
                                     <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">HOT RELEASE</span>
                                     <span class="text-xs text-zinc-400 font-medium">Fumo Series X</span>
                                 </div>
-                                <div class="w-full aspect-[4/3] rounded-2xl bg-gradient-to-br from-obsidian-800 to-obsidian-950 border border-zinc-800 flex items-center justify-center mb-6 relative overflow-hidden">
-                                <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(16,185,129,0.18),transparent_65%)]"></div>
-                                <img
-                                    id="hot-release-img"
-                                    src="Pro Headset 7.1.jpeg"
-                                    alt="Fumo Strike Pro Headset 7.1"
-                                    class="relative z-10 w-full h-full object-cover"
+                                <div 
+                                    onclick="openProductDetail(1)"
+                                    class="group/hero w-full aspect-[4/3] rounded-2xl bg-gradient-to-br from-obsidian-800 to-obsidian-950 border border-zinc-800 flex items-center justify-center mb-6 relative overflow-hidden cursor-pointer"
                                 >
+                                    <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(16,185,129,0.18),transparent_65%)]"></div>
+                                    <img
+                                        id="hot-release-img"
+                                        src="Pro Headset 7.1.jpeg"
+                                        alt="Fumo Strike Pro Headset 7.1"
+                                        class="relative z-10 w-full h-full object-cover transform group-hover/hero:scale-105 transition-transform duration-300"
+                                        onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                                    >
+                                    <div class="hidden relative z-10 transform group-hover/hero:scale-110 transition-transform duration-300">
+                                        <svg class="w-28 h-28 text-emerald-400" viewBox="0 0 120 120" fill="none"><path d="M24 66C24 44 40 28 60 28C80 28 96 44 96 66" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><rect x="16" y="58" width="18" height="34" rx="9" fill="#0d1110" stroke="currentColor" stroke-width="4"/><rect x="86" y="58" width="18" height="34" rx="9" fill="#0d1110" stroke="currentColor" stroke-width="4"/><path d="M34 86C34 94 46 98 60 98" stroke="#34d399" stroke-width="3" stroke-linecap="round"/><circle cx="62" cy="98" r="4" fill="#00ff88"/></svg>
+                                    </div>
+                                    <div class="absolute inset-0 z-20 bg-obsidian-950/55 opacity-0 group-hover/hero:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                                        <span class="px-4 py-2 rounded-xl bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 text-xs font-bold flex items-center gap-2 backdrop-blur-sm">
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                                            Lihat Detail
+                                        </span>
+                                    </div>
                                 </div>
-                                <h3 class="text-xl font-bold text-white mb-1">Fumo Strike Pro Headset 7.1</h3>
+                                <h3 onclick="openProductDetail(1)" class="text-xl font-bold text-white hover:text-emerald-400 transition-colors cursor-pointer mb-1">Fumo Strike Pro Headset 7.1</h3>
                                 <p class="text-sm text-zinc-400 mb-5">Audio spasial 3D ultra-rendah latensi dengan driver 50mm neodymium.</p>
                                 <div class="flex items-center justify-between pt-4 border-t border-zinc-800/80">
                                     <div>
@@ -535,17 +550,25 @@
         </section>
     </main>
 
+    <!-- HALAMAN KHUSUS DETAIL PRODUK (Single-Page Product Detail View) -->
+    <section id="product-detail-page" class="hidden min-h-screen bg-obsidian-950 pt-8 pb-24">
+        <div id="product-detail-content" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Dirender secara dinamis via JavaScript -->
+        </div>
+    </section>
+
     <!-- 6. FOOTER LENGKAP -->
     <footer class="bg-obsidian-950 border-t border-zinc-800/80 pt-16 pb-8">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
                 <div>
                     <div class="flex items-center gap-3 mb-4">
-                        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center">
+                        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center overflow-hidden">
                             <img 
-                            src="logo.png" 
-                            alt="Logo Fumo Strike" 
-                            class="w-full h-full object-cover"
+                                src="logo.png" 
+                                alt="Logo Fumo Strike" 
+                                class="w-full h-full object-cover"
+                                onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'text-obsidian-950 font-black text-sm\'>FS</span>';"
                             >
                         </div>
                         <span class="text-lg font-extrabold text-white">Fumo <span class="text-emerald-400">Strike</span></span>
@@ -568,16 +591,16 @@
                 <div>
                     <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Navigasi</h4>
                     <ul class="space-y-2.5 text-sm text-zinc-400">
-                        <li><a href="#beranda" class="hover:text-emerald-400 transition-colors">Beranda</a></li>
-                        <li><a href="#produk" class="hover:text-emerald-400 transition-colors">Semua Produk</a></li>
-                        <li><a href="#kategori" class="hover:text-emerald-400 transition-colors">Kategori Pilihan</a></li>
-                        <li><a href="#promo" class="hover:text-emerald-400 transition-colors">Promo & Diskon</a></li>
+                        <li><a href="#beranda" onclick="navigateToHome('#beranda')" class="hover:text-emerald-400 transition-colors">Beranda</a></li>
+                        <li><a href="#produk" onclick="navigateToHome('#produk')" class="hover:text-emerald-400 transition-colors">Semua Produk</a></li>
+                        <li><a href="#kategori" onclick="navigateToHome('#kategori')" class="hover:text-emerald-400 transition-colors">Kategori Pilihan</a></li>
+                        <li><a href="#promo" onclick="navigateToHome('#promo')" class="hover:text-emerald-400 transition-colors">Promo & Diskon</a></li>
                     </ul>
                 </div>
                 <div>
                     <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Bantuan</h4>
                     <ul class="space-y-2.5 text-sm text-zinc-400">
-                        <li><a href="#tentang" class="hover:text-emerald-400 transition-colors">Tentang Kami</a></li>
+                        <li><a href="#tentang" onclick="navigateToHome('#tentang')" class="hover:text-emerald-400 transition-colors">Tentang Kami</a></li>
                         <li><a href="#" class="hover:text-emerald-400 transition-colors">Syarat & Ketentuan</a></li>
                         <li><a href="#" class="hover:text-emerald-400 transition-colors">Kebijakan Privasi</a></li>
                         <li><a href="#" class="hover:text-emerald-400 transition-colors">Klaim Garansi</a></li>
@@ -671,7 +694,7 @@
     <script>
         const MAX_PRICE_LIMIT = 4000000;
 
-        // Data Produk Mock Fumo Strike Store
+        // Data Produk Mock Fumo Strike Store lengkap dengan Deskripsi & Spesifikasi
         const products = [
             {
                 id: 1,
@@ -687,6 +710,15 @@
                 sizes: ["All Size"],
                 gradient: "from-emerald-950 via-obsidian-800 to-obsidian-900",
                 image: "Pro Headset 7.1.jpeg",
+                description: "Rasakan imersi audio tanpa batas di setiap pertandingan kompetitif. Fumo Strike Pro Headset 7.1 dibekali driver 50mm Neodymium dengan tuning khusus FPS untuk menangkap detail langkah kaki musuh secara akurat. Dilengkapi bantalan telinga memory foam sejuk dan mikrofon noise-canceling yang dapat dilepas.",
+                specs: {
+                    "Driver": "50mm Neodymium Magnet",
+                    "Audio": "Virtual 7.1 Surround Sound",
+                    "Konektivitas": "Wireless 2.4GHz / Bluetooth 5.3 / USB-C",
+                    "Daya Tahan Baterai": "Hingga 45 Jam",
+                    "Mikrofon": "Detachable ENC Noise-Canceling",
+                    "Bobot": "265 gram"
+                },
                 svg: `<svg class="w-24 h-24 text-emerald-400" viewBox="0 0 120 120" fill="none"><path d="M24 66C24 44 40 28 60 28C80 28 96 44 96 66" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><rect x="16" y="58" width="18" height="34" rx="9" fill="#0d1110" stroke="currentColor" stroke-width="4"/><rect x="86" y="58" width="18" height="34" rx="9" fill="#0d1110" stroke="currentColor" stroke-width="4"/><path d="M34 86C34 94 46 98 60 98" stroke="#34d399" stroke-width="3" stroke-linecap="round"/><circle cx="62" cy="98" r="4" fill="#00ff88"/></svg>`
             },
             {
@@ -703,6 +735,15 @@
                 sizes: ["All Size"],
                 gradient: "from-teal-950 via-obsidian-800 to-obsidian-900",
                 image: "Strike-75.jpeg",
+                description: "Keyboard mekanikal layout 75% gasket-mounted yang memadukan estetika minimalis dengan rasa ketikan thocky yang memuaskan. Dilengkapi knob volume CNC aluminium, keycaps PBT Double-Shot dengan aksen oranye ikonik, dan PCB hot-swappable 5-pin.",
+                specs: {
+                    "Layout": "75% Compact (81 Tombol + Rotary Knob)",
+                    "Struktur": "Gasket Mount dengan Poron Foam",
+                    "Switch": "Fumo Linear Lubed (Hot-Swappable 5-Pin)",
+                    "Keycaps": "PBT Double-Shot Cherry Profile",
+                    "Konektivitas": "Tri-Mode (2.4GHz / BT 5.1 / Coiled USB-C)",
+                    "Backlight": "South-Facing RGB Per-Key"
+                },
                 svg: `<svg class="w-28 h-24 text-emerald-400" viewBox="0 0 120 90" fill="none"><rect x="10" y="20" width="100" height="50" rx="8" fill="#0d1110" stroke="currentColor" stroke-width="3.5"/><rect x="20" y="30" width="10" height="8" rx="2" fill="currentColor"/><rect x="34" y="30" width="10" height="8" rx="2" fill="currentColor" opacity="0.7"/><rect x="48" y="30" width="10" height="8" rx="2" fill="currentColor" opacity="0.7"/><rect x="62" y="30" width="10" height="8" rx="2" fill="currentColor" opacity="0.7"/><rect x="76" y="30" width="10" height="8" rx="2" fill="currentColor" opacity="0.7"/><rect x="90" y="30" width="10" height="8" rx="2" fill="#00ff88"/><rect x="20" y="42" width="16" height="8" rx="2" fill="currentColor" opacity="0.5"/><rect x="40" y="42" width="42" height="8" rx="2" fill="currentColor"/><rect x="86" y="42" width="14" height="8" rx="2" fill="currentColor" opacity="0.5"/><rect x="32" y="54" width="56" height="8" rx="2" fill="#34d399" opacity="0.8"/></svg>`
             },
             {
@@ -719,6 +760,15 @@
                 sizes: ["All Size"],
                 gradient: "from-obsidian-800 via-emerald-950/60 to-obsidian-900",
                 image: "Fumolight.jpeg",
+                description: "Dirancang untuk flick shot super cepat dan presisi tingkat esports. Dengan bobot ultra-ringan hanya 49 gram, shell transparan ergonomis, dan sensor flagship PAW3395 yang mendukung polling rate hingga 4000Hz nirkabel.",
+                specs: {
+                    "Sensor": "PixArt PAW3395 Optical (26.000 DPI)",
+                    "Bobot": "49 gram (Ultra-Lightweight)",
+                    "Switch": "Kailh GM 8.0 / Huano Blue Shell Pink Dot",
+                    "Polling Rate": "1000Hz (Up to 4000Hz w/ Dongle)",
+                    "Baterai": "Hingga 80 Jam Pemakaian",
+                    "Feet": "100% Virgin Grade PTFE"
+                },
                 svg: `<svg class="w-20 h-24 text-emerald-400" viewBox="0 0 80 120" fill="none"><rect x="16" y="14" width="48" height="92" rx="24" fill="#0d1110" stroke="currentColor" stroke-width="4"/><line x1="40" y1="14" x2="40" y2="52" stroke="currentColor" stroke-width="3"/><rect x="36" y="28" width="8" height="16" rx="4" fill="#00ff88"/><path d="M26 78C26 86 32 92 40 92C48 92 54 86 54 78" stroke="#34d399" stroke-width="2.5" stroke-linecap="round"/></svg>`
             },
             {
@@ -735,6 +785,15 @@
                 sizes: ["All Size"],
                 gradient: "from-zinc-900 via-emerald-950/50 to-obsidian-950",
                 image: "Curve.jpeg",
+                description: "Tingkatkan pengalaman visual gaming dan produktivitas dengan layar lengkung 1500R beresolusi QHD 2K. Refresh rate 165Hz dan response time 1ms MPRT memastikan setiap pergerakan terlihat sangat mulus tanpa tearing.",
+                specs: {
+                    "Ukuran & Panel": "27\" Fast VA Curved 1500R",
+                    "Resolusi": "2560 x 1440 (QHD 2K)",
+                    "Refresh Rate": "165Hz / 1ms MPRT",
+                    "Color Gamut": "99% sRGB / 92% DCI-P3",
+                    "Adaptive Sync": "AMD FreeSync Premium & G-Sync Compatible",
+                    "Port": "2x HDMI 2.0, 1x DisplayPort 1.4, Audio Out"
+                },
                 svg: `<svg class="w-28 h-24 text-emerald-400" viewBox="0 0 120 96" fill="none"><path d="M12 18C38 12 82 12 108 18V66C82 60 38 60 12 66V18Z" fill="#0d1110" stroke="currentColor" stroke-width="3.5"/><path d="M52 64V80H68V64" stroke="currentColor" stroke-width="3"/><line x1="38" y1="80" x2="82" y2="80" stroke="#00ff88" stroke-width="4" stroke-linecap="round"/><path d="M24 38L44 30L64 46L92 26" stroke="#34d399" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`
             },
             {
@@ -751,6 +810,15 @@
                 sizes: ["All Size"],
                 gradient: "from-emerald-950/80 via-obsidian-900 to-obsidian-800",
                 image: "Earbuds.jpeg",
+                description: "TWS gaming futuristik dengan latensi ultra-rendah 40ms saat Game Mode aktif. Ideal untuk mobile gaming, musik dengan bass bertenaga, maupun panggilan suara jernih berkat teknologi Quad-Mic ENC.",
+                specs: {
+                    "Latensi": "40ms Ultra-Low Latency (Game Mode)",
+                    "Driver": "12mm Dynamic Bass Boost",
+                    "Konektivitas": "Bluetooth 5.3",
+                    "Daya Tahan": "7 Jam (Earbuds) + 28 Jam (Case)",
+                    "Ketahanan Air": "IPX5 Splash Resistant",
+                    "Pengisian": "USB-C Fast Charging"
+                },
                 svg: `<svg class="w-24 h-24 text-emerald-400" viewBox="0 0 100 100" fill="none"><rect x="20" y="34" width="60" height="48" rx="18" fill="#0d1110" stroke="currentColor" stroke-width="3.5"/><path d="M20 52H80" stroke="currentColor" stroke-width="2.5"/><circle cx="50" cy="64" r="3" fill="#00ff88"/><circle cx="38" cy="24" r="8" fill="#0d1110" stroke="#34d399" stroke-width="3"/><circle cx="62" cy="24" r="8" fill="#0d1110" stroke="#34d399" stroke-width="3"/></svg>`
             },
             {
@@ -767,6 +835,14 @@
                 sizes: ["All Size"],
                 gradient: "from-obsidian-800 via-zinc-900 to-emerald-950/70",
                 image: "Fumo Stealth.jpeg",
+                description: "Deskmat ukuran XXL (90x40 cm) dengan motif gelombang abstrak hijau-ungu eksklusif Fumo Strike di atas dasar hitam elegan. Permukaan micro-woven cloth memberikan keseimbangan sempurna antara speed dan control untuk mouse gaming.",
+                specs: {
+                    "Dimensi": "900 x 400 x 4 mm (XXL)",
+                    "Permukaan": "Micro-Woven Speed/Control Cloth",
+                    "Tepi": "Sub-surface Stitched Edge (Anti-Fray)",
+                    "Dasar": "Anti-Slip Natural Rubber Base",
+                    "Perawatan": "Water-Repellent Coating"
+                },
                 svg: `<svg class="w-28 h-24 text-emerald-400" viewBox="0 0 120 80" fill="none"><rect x="10" y="16" width="100" height="48" rx="8" fill="#0d1110" stroke="currentColor" stroke-width="3.5"/><path d="M24 52L46 28L66 48L94 24" stroke="#00ff88" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="18" y="24" width="84" height="32" rx="4" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" opacity="0.5"/></svg>`
             },
             {
@@ -783,6 +859,15 @@
                 sizes: ["All Size"],
                 gradient: "from-zinc-900 via-obsidian-800 to-emerald-950/60",
                 image: "USBHub.jpeg",
+                description: "Perluas konektivitas laptop dan handheld gaming Anda dengan balutan sasis aluminium anodized yang membantu pembuangan panas. Mendukung output layar 4K@60Hz dan Power Delivery hingga 100W.",
+                specs: {
+                    "Material": "CNC Anodized Aluminum Alloy",
+                    "Video Output": "1x HDMI 4K @ 60Hz",
+                    "Data Ports": "3x USB 3.0 Type-A (5Gbps)",
+                    "Power Delivery": "USB-C PD 100W Pass-Through",
+                    "Card Reader": "SD & MicroSD UHS-I Slot",
+                    "Panjang Kabel": "15 cm Braided"
+                },
                 svg: `<svg class="w-28 h-24 text-emerald-400" viewBox="0 0 120 80" fill="none"><rect x="24" y="26" width="76" height="28" rx="6" fill="#0d1110" stroke="currentColor" stroke-width="3.5"/><path d="M24 40H10" stroke="#34d399" stroke-width="4" stroke-linecap="round"/><rect x="36" y="35" width="10" height="10" rx="2" fill="currentColor"/><rect x="52" y="35" width="10" height="10" rx="2" fill="currentColor"/><rect x="68" y="35" width="10" height="10" rx="2" fill="#00ff88"/><circle cx="88" cy="40" r="3" fill="#00ff88"/></svg>`
             },
             {
@@ -799,6 +884,14 @@
                 sizes: ["S", "M", "L", "XL"],
                 gradient: "from-emerald-950/60 via-obsidian-900 to-zinc-900",
                 image: "Hoodie.jpeg",
+                description: "Hoodie streetwear edisi terbatas dengan potongan boxy oversize yang nyaman untuk harian maupun sesi gaming panjang. Menggunakan bahan Heavyweight Cotton Fleece 330gsm dengan sablon sublimasi gelombang hijau-ungu menyambung dari dada hingga lengan.",
+                specs: {
+                    "Bahan": "Heavyweight Cotton Fleece 330gsm",
+                    "Fit": "Boxy Oversize Streetwear",
+                    "Desain": "Seamless Wave Print (Dada ke Lengan)",
+                    "Jahitan": "Overdeck & Double Needle Ribbing",
+                    "Ukuran Tersedia": "S, M, L, XL"
+                },
                 svg: `<svg class="w-24 h-24 text-emerald-400" viewBox="0 0 100 100" fill="none"><path d="M32 24C32 16 40 12 50 12C60 12 68 16 68 24L84 36L76 52L68 46V84H32V46L24 52L16 36L32 24Z" fill="#0d1110" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><path d="M44 48L50 58L56 48" stroke="#00ff88" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`
             }
         ];
@@ -813,6 +906,11 @@
         let maxPrice = MAX_PRICE_LIMIT;
         let searchQuery = "";
         let cart = [];
+
+        // State Detail Produk
+        let activeDetailProductId = null;
+        let detailSelectedSize = "All Size";
+        let detailQuantity = 1;
 
         const formatRupiah = (amount) => {
             return new Intl.NumberFormat('id-ID', {
@@ -830,6 +928,327 @@
                 <span class="text-xs font-bold text-zinc-200">${rating}</span>
             </div>
         `;
+
+        // Navigasi ke Halaman Detail Produk (Single-Page View)
+        function openProductDetail(productId, pushHash = true) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            activeDetailProductId = product.id;
+            detailSelectedSize = product.sizes[0] || "All Size";
+            detailQuantity = 1;
+
+            if (pushHash) {
+                window.location.hash = `#produk/${product.id}`;
+            }
+
+            const catalogMain = document.getElementById('catalog-main');
+            const detailPage = document.getElementById('product-detail-page');
+            const detailContent = document.getElementById('product-detail-content');
+
+            catalogMain.classList.add('hidden');
+            detailPage.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            const discountPercent = product.originalPrice
+                ? Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)
+                : 0;
+
+            const specsRows = Object.entries(product.specs || {}).map(([key, val]) => `
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 py-3 border-b border-zinc-800/70 last:border-b-0">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400">${key}</span>
+                    <span class="text-sm font-medium text-zinc-100 sm:text-right">${val}</span>
+                </div>
+            `).join('');
+
+            const relatedProducts = products
+                .filter(p => p.id !== product.id)
+                .sort((a, b) => (a.category === product.category ? -1 : 1) - (b.category === product.category ? -1 : 1))
+                .slice(0, 4);
+
+            detailContent.innerHTML = `
+                <!-- Breadcrumb & Tombol Kembali -->
+                <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+                    <nav class="flex items-center flex-wrap gap-2 text-xs sm:text-sm text-zinc-400">
+                        <button onclick="navigateToHome('#beranda')" class="hover:text-emerald-400 transition-colors">Beranda</button>
+                        <span>/</span>
+                        <button onclick="navigateToHome('#produk')" class="hover:text-emerald-400 transition-colors">Produk</button>
+                        <span>/</span>
+                        <span class="text-zinc-300">${product.category}</span>
+                        <span>/</span>
+                        <span class="text-emerald-400 font-semibold truncate max-w-[200px] sm:max-w-xs">${product.name}</span>
+                    </nav>
+                    <button onclick="navigateToHome('#produk')" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-obsidian-900 border border-zinc-800 hover:border-emerald-500/60 text-zinc-200 hover:text-emerald-400 text-xs sm:text-sm font-semibold transition-all">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+                        </svg>
+                        <span>Kembali ke Katalog</span>
+                    </button>
+                </div>
+
+                <!-- Grid Utama Detail Produk -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+                    <!-- Kolom Kiri: Gambar Produk Besar -->
+                    <div class="lg:col-span-6">
+                        <div class="relative rounded-3xl p-[1px] bg-gradient-to-br from-emerald-500/40 via-zinc-800 to-emerald-500/10 shadow-neon">
+                            <div class="relative aspect-square sm:aspect-[4/3] lg:aspect-square rounded-[23px] bg-gradient-to-br ${product.gradient} flex items-center justify-center overflow-hidden">
+                                <span class="absolute top-4 left-4 z-10 px-3 py-1.5 rounded-xl text-xs font-extrabold tracking-wide ${
+                                    product.badgeType === 'discount'
+                                        ? 'bg-emerald-500 text-obsidian-950 shadow-neon'
+                                        : 'bg-obsidian-950/90 text-emerald-400 border border-emerald-500/40'
+                                }">
+                                    ${product.badge}
+                                </span>
+                                ${product.image ? `
+                                    <img 
+                                        src="${product.image}" 
+                                        alt="${product.name}" 
+                                        class="w-full h-full object-cover"
+                                        onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                                    >
+                                    <div class="hidden scale-150 drop-shadow-[0_0_25px_rgba(0,255,136,0.25)]">
+                                        ${product.svg}
+                                    </div>
+                                ` : `
+                                    <div class="scale-150 drop-shadow-[0_0_25px_rgba(0,255,136,0.25)]">
+                                        ${product.svg}
+                                    </div>
+                                `}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kolom Kanan: Info Produk & Aksi -->
+                    <div class="lg:col-span-6 space-y-6">
+                        <div>
+                            <div class="flex flex-wrap items-center gap-3 mb-3">
+                                <span class="px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-bold uppercase tracking-wider">
+                                    ${product.category}
+                                </span>
+                                <span class="px-3 py-1 rounded-full text-xs font-bold ${
+                                    product.availability === 'In Stock'
+                                        ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'
+                                        : 'bg-amber-500/15 text-amber-300 border border-amber-500/30'
+                                }">
+                                    ${product.availability === 'In Stock' ? '● Ready Stock' : '● Pre-Order'}
+                                </span>
+                            </div>
+                            <h1 class="text-3xl sm:text-4xl font-black text-white leading-tight mb-3">
+                                ${product.name}
+                            </h1>
+                            <div class="flex items-center gap-3">
+                                <div class="flex items-center gap-1.5 bg-obsidian-900 border border-zinc-800 px-3 py-1 rounded-full">
+                                    ${renderStars(product.rating)}
+                                    <span class="text-xs text-zinc-400">/ 5.0</span>
+                                </div>
+                                <span class="text-sm text-zinc-400">${product.reviews} ulasan terverifikasi</span>
+                            </div>
+                        </div>
+
+                        <!-- Harga -->
+                        <div class="p-5 rounded-2xl bg-obsidian-900 border border-zinc-800/80">
+                            <div class="flex flex-wrap items-baseline gap-3">
+                                <span class="text-3xl sm:text-4xl font-black text-emerald-400">${formatRupiah(product.price)}</span>
+                                ${product.originalPrice ? `
+                                    <span class="text-base text-zinc-500 line-through">${formatRupiah(product.originalPrice)}</span>
+                                    <span class="px-2 py-0.5 rounded-lg bg-emerald-500/20 text-emerald-400 text-xs font-bold">Hemat ${discountPercent}%</span>
+                                ` : ''}
+                            </div>
+                            <p class="text-xs text-zinc-400 mt-2">Harga sudah termasuk pajak. Tersedia opsi gratis ongkir seluruh Indonesia.</p>
+                        </div>
+
+                        <!-- Deskripsi Produk -->
+                        <div>
+                            <h2 class="text-xs font-extrabold uppercase tracking-widest text-zinc-400 mb-2">Deskripsi Produk</h2>
+                            <p class="text-sm sm:text-base text-zinc-300 leading-relaxed">
+                                ${product.description}
+                            </p>
+                        </div>
+
+                        <!-- Pemilih Ukuran (Size Selector) -->
+                        <div>
+                            <div class="flex items-center justify-between mb-2.5">
+                                <span class="text-xs font-extrabold uppercase tracking-widest text-zinc-400">Pilih Ukuran</span>
+                                <span id="detail-size-label" class="text-xs font-bold text-emerald-400">${detailSelectedSize}</span>
+                            </div>
+                            <div class="flex flex-wrap gap-2.5">
+                                ${product.sizes.map(size => `
+                                    <button 
+                                        type="button" 
+                                        onclick="selectDetailSize('${size}')"
+                                        data-detail-size="${size}"
+                                        class="detail-size-btn px-4 py-2 rounded-xl text-sm font-bold border transition-all ${
+                                            size === detailSelectedSize
+                                                ? 'bg-emerald-500 text-obsidian-950 border-emerald-500 shadow-neon'
+                                                : 'bg-obsidian-900 text-zinc-300 border-zinc-800 hover:border-emerald-500/60'
+                                        }"
+                                    >
+                                        ${size}
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <!-- Quantity Stepper & Tombol Aksi -->
+                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
+                            <div class="flex items-center justify-between bg-obsidian-900 border border-zinc-800 rounded-xl p-1.5 sm:w-36 shrink-0">
+                                <button type="button" onclick="changeDetailQty(-1)" class="w-9 h-9 rounded-lg hover:bg-obsidian-800 text-zinc-200 font-bold text-lg flex items-center justify-center transition-colors">-</button>
+                                <span id="detail-qty-display" class="text-base font-extrabold text-white w-8 text-center">${detailQuantity}</span>
+                                <button type="button" onclick="changeDetailQty(1)" class="w-9 h-9 rounded-lg hover:bg-obsidian-800 text-zinc-200 font-bold text-lg flex items-center justify-center transition-colors">+</button>
+                            </div>
+                            <button 
+                                type="button"
+                                onclick="addToCartFromDetail(false)"
+                                class="flex-1 py-3.5 px-6 rounded-xl bg-obsidian-900 hover:bg-emerald-500/15 text-emerald-400 border border-emerald-500/50 font-bold text-sm flex items-center justify-center gap-2 transition-all active:scale-95"
+                            >
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+                                </svg>
+                                <span>Tambah ke Keranjang</span>
+                            </button>
+                            <button 
+                                type="button"
+                                onclick="addToCartFromDetail(true)"
+                                class="flex-1 py-3.5 px-6 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian-950 font-extrabold text-sm shadow-neon hover:shadow-neon-lg transition-all active:scale-95"
+                            >
+                                Beli Sekarang
+                            </button>
+                        </div>
+
+                        <!-- Informasi Jaminan -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-4 border-t border-zinc-800/80">
+                            <div class="flex items-center gap-2.5 p-3 rounded-xl bg-obsidian-900/70 border border-zinc-800/60">
+                                <svg class="w-5 h-5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                                <span class="text-xs font-semibold text-zinc-200">Garansi Resmi 2 Tahun</span>
+                            </div>
+                            <div class="flex items-center gap-2.5 p-3 rounded-xl bg-obsidian-900/70 border border-zinc-800/60">
+                                <svg class="w-5 h-5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                                <span class="text-xs font-semibold text-zinc-200">Gratis Ongkir</span>
+                            </div>
+                            <div class="flex items-center gap-2.5 p-3 rounded-xl bg-obsidian-900/70 border border-zinc-800/60">
+                                <svg class="w-5 h-5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                <span class="text-xs font-semibold text-zinc-200">100% Original</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Spesifikasi Teknis -->
+                <div class="mt-16 rounded-3xl bg-obsidian-900 border border-zinc-800/80 p-6 sm:p-8">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-1.5 h-6 rounded-full bg-emerald-400"></div>
+                        <h2 class="text-xl font-extrabold text-white">Spesifikasi Teknis</h2>
+                    </div>
+                    <div class="divide-y divide-zinc-800/70">
+                        ${specsRows}
+                    </div>
+                </div>
+
+                <!-- Produk Terkait -->
+                <div class="mt-16">
+                    <div class="flex items-center justify-between mb-6">
+                        <div>
+                            <span class="text-emerald-400 text-xs font-bold uppercase tracking-widest">Rekomendasi Lainnya</span>
+                            <h2 class="text-2xl font-extrabold text-white mt-1">Produk Terkait</h2>
+                        </div>
+                        <button onclick="navigateToHome('#produk')" class="text-sm font-semibold text-emerald-400 hover:underline">Lihat Semua →</button>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        ${relatedProducts.map(rel => `
+                            <article onclick="openProductDetail(${rel.id})" class="group cursor-pointer bg-obsidian-900 border border-zinc-800/80 hover:border-emerald-500/50 rounded-2xl overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1 hover:shadow-neon">
+                                <div class="relative h-40 bg-gradient-to-br ${rel.gradient} flex items-center justify-center overflow-hidden border-b border-zinc-800/60">
+                                    ${rel.image ? `
+                                        <img src="${rel.image}" alt="${rel.name}" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-300" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                                        <div class="hidden scale-75">${rel.svg}</div>
+                                    ` : `<div class="scale-75">${rel.svg}</div>`}
+                                </div>
+                                <div class="p-4 flex-1 flex flex-col">
+                                    <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-400 mb-1">${rel.category}</span>
+                                    <h3 class="text-sm font-bold text-white group-hover:text-emerald-300 transition-colors line-clamp-2 mb-3">${rel.name}</h3>
+                                    <span class="mt-auto text-base font-extrabold text-white">${formatRupiah(rel.price)}</span>
+                                </div>
+                            </article>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function selectDetailSize(size) {
+            detailSelectedSize = size;
+            const label = document.getElementById('detail-size-label');
+            if (label) label.textContent = size;
+            document.querySelectorAll('.detail-size-btn').forEach(btn => {
+                const isSelected = btn.dataset.detailSize === size;
+                btn.classList.toggle('bg-emerald-500', isSelected);
+                btn.classList.toggle('text-obsidian-950', isSelected);
+                btn.classList.toggle('border-emerald-500', isSelected);
+                btn.classList.toggle('shadow-neon', isSelected);
+                btn.classList.toggle('bg-obsidian-900', !isSelected);
+                btn.classList.toggle('text-zinc-300', !isSelected);
+                btn.classList.toggle('border-zinc-800', !isSelected);
+            });
+        }
+
+        function changeDetailQty(delta) {
+            detailQuantity = Math.max(1, detailQuantity + delta);
+            const display = document.getElementById('detail-qty-display');
+            if (display) display.textContent = detailQuantity;
+        }
+
+        function addToCartFromDetail(openCartAfter) {
+            if (!activeDetailProductId) return;
+            addToCart(activeDetailProductId, detailQuantity, detailSelectedSize);
+            if (openCartAfter) {
+                openCart();
+            }
+        }
+
+        // Kembali ke halaman katalog utama
+        function navigateToHome(sectionHash = '#beranda') {
+            const catalogMain = document.getElementById('catalog-main');
+            const detailPage = document.getElementById('product-detail-page');
+            const wasDetailOpen = !detailPage.classList.contains('hidden');
+
+            detailPage.classList.add('hidden');
+            catalogMain.classList.remove('hidden');
+            activeDetailProductId = null;
+
+            if (sectionHash && window.location.hash !== sectionHash) {
+                history.pushState(null, '', sectionHash);
+            }
+
+            if (wasDetailOpen) {
+                setTimeout(() => {
+                    const targetEl = document.querySelector(sectionHash);
+                    if (targetEl) {
+                        targetEl.scrollIntoView({ behavior: 'smooth' });
+                    } else {
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }
+                }, 50);
+            }
+        }
+
+        // Sinkronisasi Tombol Back/Forward Browser via Hash Routing
+        function handleHashChange() {
+            const hash = window.location.hash;
+            if (hash.startsWith('#produk/')) {
+                const id = parseInt(hash.replace('#produk/', ''), 10);
+                if (!isNaN(id)) {
+                    openProductDetail(id, false);
+                    return;
+                }
+            }
+            const catalogMain = document.getElementById('catalog-main');
+            const detailPage = document.getElementById('product-detail-page');
+            if (!detailPage.classList.contains('hidden')) {
+                detailPage.classList.add('hidden');
+                catalogMain.classList.remove('hidden');
+                activeDetailProductId = null;
+            }
+        }
+        window.addEventListener('hashchange', handleHashChange);
 
         // Render Category Checkboxes dengan Count Pill
         function renderCategoryCheckboxes() {
@@ -880,7 +1299,7 @@
                    searchQuery.trim() !== "";
         }
 
-        // Render Grid Produk (mendukung foto asli `product.image` dengan fallback `svg`)
+        // Render Grid Produk (dengan efek hover "Lihat Detail" dan klik menuju halaman detail)
         function renderProducts() {
             const grid = document.getElementById('product-grid');
             const emptyState = document.getElementById('empty-state');
@@ -920,7 +1339,10 @@
             emptyState.classList.add('hidden');
             grid.innerHTML = filtered.map(product => `
                 <article class="group bg-obsidian-900 border border-zinc-800/80 hover:border-emerald-500/50 rounded-2xl overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1 hover:shadow-neon">
-                    <div class="relative h-48 bg-gradient-to-br ${product.gradient} flex items-center justify-center overflow-hidden border-b border-zinc-800/60 ${product.image ? '' : 'p-6'}">
+                    <div 
+                        onclick="openProductDetail(${product.id})"
+                        class="relative h-48 bg-gradient-to-br ${product.gradient} flex items-center justify-center overflow-hidden border-b border-zinc-800/60 cursor-pointer ${product.image ? '' : 'p-6'}"
+                    >
                         <span class="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-lg text-[11px] font-bold tracking-wide ${
                             product.badgeType === 'discount' 
                                 ? 'bg-emerald-500 text-obsidian-950' 
@@ -943,6 +1365,13 @@
                                 ${product.svg}
                             </div>
                         `}
+                        <!-- Overlay Lihat Detail saat Hover -->
+                        <div class="absolute inset-0 z-20 bg-obsidian-950/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <span class="px-4 py-2 rounded-xl bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 text-xs font-bold flex items-center gap-2 backdrop-blur-sm transform translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                                Lihat Detail
+                            </span>
+                        </div>
                     </div>
                     <div class="p-5 flex-1 flex flex-col">
                         <div class="flex items-center justify-between gap-2 mb-2">
@@ -952,7 +1381,10 @@
                                 <span class="text-[11px] text-zinc-500">(${product.reviews})</span>
                             </div>
                         </div>
-                        <h3 class="text-base font-bold text-white group-hover:text-emerald-300 transition-colors mb-4 line-clamp-2">
+                        <h3 
+                            onclick="openProductDetail(${product.id})"
+                            class="text-base font-bold text-white group-hover:text-emerald-300 transition-colors mb-4 line-clamp-2 cursor-pointer"
+                        >
                             ${product.name}
                         </h3>
                         <div class="mt-auto">
@@ -1098,32 +1530,38 @@
             const mobSearch = document.getElementById('mobile-search');
             if (navSearch && navSearch !== e.target) navSearch.value = searchQuery;
             if (mobSearch && mobSearch !== e.target) mobSearch.value = searchQuery;
+            if (activeDetailProductId !== null) {
+                navigateToHome('#produk');
+            }
             renderProducts();
         };
         document.getElementById('navbar-search').addEventListener('input', handleSearch);
         document.getElementById('mobile-search').addEventListener('input', handleSearch);
 
-        // Keranjang Logic
-        function addToCart(productId) {
+        // Keranjang Logic (Mendukung qty dan size)
+        function addToCart(productId, qty = 1, size = null) {
             const product = products.find(p => p.id === productId);
             if (!product) return;
-            const existing = cart.find(item => item.id === productId);
-            if (existing) existing.qty += 1;
-            else cart.push({ ...product, qty: 1 });
+            const chosenSize = size || (product.sizes && product.sizes[0]) || "All Size";
+            const cartKey = `${productId}-${chosenSize}`;
+            const existing = cart.find(item => item.cartKey === cartKey);
+            if (existing) existing.qty += qty;
+            else cart.push({ ...product, cartKey, size: chosenSize, qty });
             updateCartUI();
-            showToast(`${product.name} ditambahkan ke keranjang!`);
+            const sizeInfo = chosenSize !== "All Size" ? ` (Ukuran ${chosenSize})` : "";
+            showToast(`${product.name}${sizeInfo} ditambahkan ke keranjang!`);
         }
 
-        function updateQty(productId, delta) {
-            const item = cart.find(i => i.id === productId);
+        function updateQty(cartKey, delta) {
+            const item = cart.find(i => i.cartKey === cartKey);
             if (!item) return;
             item.qty += delta;
-            if (item.qty <= 0) cart = cart.filter(i => i.id !== productId);
+            if (item.qty <= 0) cart = cart.filter(i => i.cartKey !== cartKey);
             updateCartUI();
         }
 
-        function removeFromCart(productId) {
-            cart = cart.filter(i => i.id !== productId);
+        function removeFromCart(cartKey) {
+            cart = cart.filter(i => i.cartKey !== cartKey);
             updateCartUI();
         }
 
@@ -1179,8 +1617,11 @@
                     </div>
                     <div class="flex-1 min-w-0 flex flex-col justify-between">
                         <div class="flex items-start justify-between gap-2">
-                            <h4 class="text-sm font-bold text-white truncate">${item.name}</h4>
-                            <button onclick="removeFromCart(${item.id})" class="text-zinc-500 hover:text-red-400 transition-colors shrink-0" aria-label="Hapus item">
+                            <div class="min-w-0">
+                                <h4 class="text-sm font-bold text-white truncate">${item.name}</h4>
+                                <span class="text-[11px] text-zinc-400">Ukuran: ${item.size}</span>
+                            </div>
+                            <button onclick="removeFromCart('${item.cartKey}')" class="text-zinc-500 hover:text-red-400 transition-colors shrink-0" aria-label="Hapus item">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
                                 </svg>
@@ -1189,9 +1630,9 @@
                         <div class="flex items-center justify-between mt-2">
                             <span class="text-sm font-extrabold text-emerald-400">${formatRupiah(item.price * item.qty)}</span>
                             <div class="flex items-center gap-2 bg-obsidian-900 border border-zinc-800 rounded-lg p-0.5">
-                                <button onclick="updateQty(${item.id}, -1)" class="w-6 h-6 rounded-md hover:bg-zinc-800 text-zinc-300 font-bold flex items-center justify-center transition-colors">-</button>
+                                <button onclick="updateQty('${item.cartKey}', -1)" class="w-6 h-6 rounded-md hover:bg-zinc-800 text-zinc-300 font-bold flex items-center justify-center transition-colors">-</button>
                                 <span class="text-xs font-bold text-white w-5 text-center">${item.qty}</span>
-                                <button onclick="updateQty(${item.id}, 1)" class="w-6 h-6 rounded-md hover:bg-zinc-800 text-zinc-300 font-bold flex items-center justify-center transition-colors">+</button>
+                                <button onclick="updateQty('${item.cartKey}', 1)" class="w-6 h-6 rounded-md hover:bg-zinc-800 text-zinc-300 font-bold flex items-center justify-center transition-colors">+</button>
                             </div>
                         </div>
                     </div>
@@ -1285,6 +1726,7 @@
         renderCategoryCheckboxes();
         renderProducts();
         updateCartUI();
+        handleHashChange();
     </script>
 </body>
 </html>
